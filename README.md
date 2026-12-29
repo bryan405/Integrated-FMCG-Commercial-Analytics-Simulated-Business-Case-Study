@@ -14,7 +14,7 @@
 12. [KPI Framework & DAX Measures](#12-kpi-framework--dax-measures)
 13. [Exploratory Data Analysis](#13-exploratory-data-analysis)
 14. [Commercial Performance Analysis](#14-commercial-performance-analysis)
-    -  **Sales & Profitability Analysis**
+    --  Sales & Profitability Analysis
     -  Distribution & Product Availability
     -  Market & Competitor Intelligence
     -  Shopper Insights
