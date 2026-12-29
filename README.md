@@ -14,13 +14,13 @@
 12. [KPI Framework & DAX Measures](#12-kpi-framework--dax-measures)
 13. [Exploratory Data Analysis](#13-exploratory-data-analysis)
 14. [Commercial Performance Analysis](#14-commercial-performance-analysis)
-    - 14.1 Sales & Profitability Analysis
-    - 14.2 Distribution & Product Availability
-    - 14.3 Market & Competitor Intelligence
-    - 14.4 Shopper Insights
-    - 14.5 Retail Execution Analysis
-    - 14.6 Promotional Effectiveness
-    - 14.7 Product Launch Performance
+    -  14.1 Sales & Profitability Analysis
+    -  14.2 Distribution & Product Availability
+    -  14.3 Market & Competitor Intelligence
+    -  14.4 Shopper Insights
+    -  14.5 Retail Execution Analysis
+    -  14.6 Promotional Effectiveness
+    -  14.7 Product Launch Performance
 15. [Power BI Dashboard & Report Pages](#15-power-bi-dashboard--report-pages)
 16. [Key Findings & Business Insights](#16-key-findings--business-insights)
 17. [Business Recommendations](#17-business-recommendations)
