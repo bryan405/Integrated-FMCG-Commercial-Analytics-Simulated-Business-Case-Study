@@ -1,0 +1,161 @@
+/// Shared calendar, one row per day from 1 January 2023 to 31 December 2026. Use it to filter all activity tables by the same dates.
+table Date
+	lineageTag: ce95582b-920c-4d3d-ba13-a1ead62d389a
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: d0a60df8-38f7-41db-9f10-e50caeec3927
+		summarizeBy: none
+		sourceColumn: [Date]
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 876b9924-4e06-4d5a-8ea7-d42578c35a08
+		summarizeBy: none
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = User
+
+	column Quarter
+		dataType: string
+		lineageTag: f3b59ad5-472b-4b57-9ad6-39b28219c23c
+		summarizeBy: none
+		sourceColumn: [Quarter]
+
+	column 'Month Number'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3f93e94d-945a-4436-9fcb-359dec78222e
+		summarizeBy: none
+		sourceColumn: [Month Number]
+
+		annotation SummarizationSetBy = User
+
+	column Month
+		dataType: string
+		lineageTag: beb0842f-4a2e-408c-9a53-dd824186ac7d
+		summarizeBy: none
+		sourceColumn: [Month]
+		sortByColumn: 'Month Number'
+
+	column 'Year Month Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f1965b9e-5e72-4e3a-a86b-60384f3e7cf1
+		summarizeBy: none
+		sourceColumn: [Year Month Key]
+
+		annotation SummarizationSetBy = User
+
+	/// Calendar month and year, for example Dec 2023. Use this level to compare monthly tables with daily tables.
+	column 'Year Month'
+		dataType: string
+		lineageTag: d1ce3069-7e3b-45cc-8bd2-07ce390c50dd
+		summarizeBy: none
+		sourceColumn: [Year Month]
+		sortByColumn: 'Year Month Key'
+
+	/// TRUE for the reporting period in the brief, December 2023 to November 2026.
+	column 'In Reporting Period'
+		dataType: boolean
+		lineageTag: 2aa2bb81-9b01-4cad-a2d8-a50594a8e656
+		summarizeBy: none
+		sourceColumn: [In Reporting Period]
+
+	/// First day of the month.
+	column 'Month Start'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 0e5ebc29-dd8c-4d39-b5cf-fc7f7d0a0000
+		summarizeBy: none
+		sourceColumn: [Month Start]
+
+		annotation SummarizationSetBy = User
+
+	/// Last day of the month.
+	column 'Month End'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: a6f4ea4c-3fec-4b25-b6a3-50c4bbddbd23
+		summarizeBy: none
+		sourceColumn: [Month End]
+
+		annotation SummarizationSetBy = User
+
+	/// ISO week number, with weeks starting on Monday. Use with Week Start, because week numbers repeat each year.
+	column 'ISO Week'
+		dataType: int64
+		formatString: 0
+		lineageTag: 2475c51c-5cda-4ad9-9c9a-8c57fbd71f53
+		summarizeBy: none
+		sourceColumn: [ISO Week]
+
+		annotation SummarizationSetBy = User
+
+	/// Monday of the week.
+	column 'Week Start'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: b65e1cda-ede5-449f-8ffa-bb21bcd91963
+		summarizeBy: none
+		sourceColumn: [Week Start]
+
+		annotation SummarizationSetBy = User
+
+	/// Twelve-month reporting year, December to November. Year 1 is December 2023 to November 2024. Year 3 is the latest, December 2025 to November 2026. Blank outside the reporting period.
+	column 'Reporting Year' =
+			SWITCH (
+			    TRUE (),
+			    'Date'[Date] < DATE ( 2023, 12, 1 ) || 'Date'[Date] > DATE ( 2026, 11, 30 ), BLANK (),
+			    'Date'[Date] <= DATE ( 2024, 11, 30 ), "Year 1",
+			    'Date'[Date] <= DATE ( 2025, 11, 30 ), "Year 2",
+			    "Year 3"
+			)
+		dataType: string
+		lineageTag: d5b40100-de82-4a0e-93d1-ad397ebc21ea
+		summarizeBy: none
+
+	/// Year, then quarter, then month, then date.
+	hierarchy Calendar
+		lineageTag: 1c30c736-f635-4cef-af5d-f304dc5b525a
+
+		level Year
+			lineageTag: ccfa4d98-610d-4825-96e5-ae439b7de200
+			column: Year
+
+		level Quarter
+			lineageTag: 270ae19d-d926-4838-a27d-9976765de60d
+			column: Quarter
+
+		level Month
+			lineageTag: 303e7a27-7834-429b-bbcb-b5349aa0536c
+			column: Month
+
+		level Date
+			lineageTag: a1e83289-8b5d-4343-914b-77d99b247985
+			column: Date
+
+	partition Date = calculated
+		mode: import
+		source =
+				ADDCOLUMNS (
+				    CALENDAR ( DATE ( 2023, 1, 1 ), DATE ( 2026, 12, 31 ) ),
+				    "Year", YEAR ( [Date] ),
+				    "Quarter", "Q" & QUARTER ( [Date] ),
+				    "Month Number", MONTH ( [Date] ),
+				    "Month", FORMAT ( [Date], "mmmm", "en-US" ),
+				    "Year Month Key", YEAR ( [Date] ) * 100 + MONTH ( [Date] ),
+				    "Year Month", FORMAT ( [Date], "mmm yyyy", "en-US" ),
+				    "In Reporting Period", [Date] >= DATE ( 2023, 12, 1 ) && [Date] <= DATE ( 2026, 11, 30 ),
+				    "Month Start", DATE ( YEAR ( [Date] ), MONTH ( [Date] ), 1 ),
+				    "Month End", EOMONTH ( [Date], 0 ),
+				    "ISO Week", WEEKNUM ( [Date], 21 ),
+				    "Week Start", [Date] - WEEKDAY ( [Date], 2 ) + 1
+				)
+

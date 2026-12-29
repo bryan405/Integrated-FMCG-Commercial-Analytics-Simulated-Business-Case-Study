@@ -1,0 +1,167 @@
+table distribution_cleaned
+	lineageTag: 545161e8-6525-40c9-bcae-997deea14ed9
+
+	column distribution_id
+		dataType: string
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: 978224cb-6852-4c7d-824f-99ae1f119564
+		summarizeBy: none
+		sourceColumn: distribution_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column reporting_month
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: 8b439201-1b19-408e-98e9-f36755c2141b
+		summarizeBy: none
+		sourceColumn: reporting_month
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column country_id
+		dataType: string
+		isHidden
+		lineageTag: cc7304a3-4388-4b99-b4ff-980a5262aa76
+		summarizeBy: none
+		sourceColumn: country_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_id
+		dataType: string
+		isHidden
+		lineageTag: 83a91a6c-8d1e-4825-9895-311cae976127
+		summarizeBy: none
+		sourceColumn: store_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: string
+		isHidden
+		lineageTag: bbe88faa-f1fe-49b9-afc5-051909908295
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column channel_id
+		dataType: string
+		isHidden
+		lineageTag: 28703259-6d35-4f74-9287-9d2e85c214e5
+		summarizeBy: none
+		sourceColumn: channel_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_eligible
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: c6b65ee0-7ebb-4c80-aa80-b3b163bdee56
+		summarizeBy: none
+		sourceColumn: store_eligible
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_listed
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: ef2a3509-a5d5-4b0b-8639-7f265ce5a267
+		summarizeBy: none
+		sourceColumn: product_listed
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_available
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 902c8a19-f294-482d-9cb6-3f7b2fa0a6be
+		summarizeBy: none
+		sourceColumn: product_available
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Percent of eligible outlet sales represented by listed stores. One value per product, market and month. Never add up.
+	column weighted_distribution
+		dataType: double
+		isHidden
+		lineageTag: c2e9fcc7-9b8e-4ac4-8472-758d13521059
+		summarizeBy: none
+		sourceColumn: weighted_distribution
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Percent of eligible stores that list the product. One value per product, market and month. Never add up.
+	column numeric_distribution
+		dataType: double
+		isHidden
+		lineageTag: 25836be9-d5cb-4df0-899f-37ddf955854e
+		summarizeBy: none
+		sourceColumn: numeric_distribution
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column out_of_stock_days
+		dataType: int64
+		formatString: 0
+		lineageTag: cc0824ab-f1f6-43d9-a003-4bdbff605bba
+		summarizeBy: sum
+		sourceColumn: out_of_stock_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column inventory_units
+		dataType: int64
+		formatString: 0
+		lineageTag: afdafe5a-07c8-4e60-9631-497305ec1edf
+		summarizeBy: none
+		sourceColumn: inventory_units
+
+		annotation SummarizationSetBy = User
+
+	column distribution_status
+		dataType: string
+		lineageTag: 306b6f24-e623-4220-bfe4-98ac68c96183
+		summarizeBy: none
+		sourceColumn: distribution_status
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Country, then channel, then store. Each store belongs to one country and one channel in this table.
+	hierarchy 'Country Channel Store'
+		isHidden
+		lineageTag: 01f02424-8dee-4a3d-a722-d70721b57132
+
+		level Country
+			lineageTag: 05715eb5-e813-484e-9dc7-724e6100de1e
+			column: country_id
+
+		level Channel
+			lineageTag: ec7ccec6-abb9-459c-ba52-8f402c12b283
+			column: channel_id
+
+		level Store
+			lineageTag: 654466bc-b24b-40b4-8480-4341f4fff612
+			column: store_id
+
+	partition distribution_cleaned = m
+		mode: import
+		source =
+				let
+				    Source = LoadConformedCsv("distribution")
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

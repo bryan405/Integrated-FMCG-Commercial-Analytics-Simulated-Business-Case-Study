@@ -1,0 +1,164 @@
+relationship 'sales_transactions_view to Date'
+	fromColumn: sales_transactions_view.transaction_date
+	toColumn: Date.Date
+
+relationship 'sales_transactions_view to Market'
+	fromColumn: sales_transactions_view.country_id
+	toColumn: Market.'Market Code'
+
+relationship 'distribution_cleaned to Date'
+	fromColumn: distribution_cleaned.reporting_month
+	toColumn: Date.Date
+
+relationship 'distribution_cleaned to Market'
+	fromColumn: distribution_cleaned.country_id
+	toColumn: Market.'Market Code'
+
+relationship 'market_competitor_cleaned to Date'
+	fromColumn: market_competitor_cleaned.reporting_month
+	toColumn: Date.Date
+
+relationship 'market_competitor_cleaned to Market'
+	fromColumn: market_competitor_cleaned.country_id
+	toColumn: Market.'Market Code'
+
+relationship 'shopper_insights_cleaned to Date'
+	fromColumn: shopper_insights_cleaned.survey_date
+	toColumn: Date.Date
+
+relationship 'shopper_insights_cleaned to Market'
+	fromColumn: shopper_insights_cleaned.country_id
+	toColumn: Market.'Market Code'
+
+relationship 'shelf_audits_cleaned to Date'
+	fromColumn: shelf_audits_cleaned.audit_date
+	toColumn: Date.Date
+
+relationship 'shelf_audits_cleaned to Market'
+	fromColumn: shelf_audits_cleaned.country_id
+	toColumn: Market.'Market Code'
+
+relationship 'product_launches_cleaned2 to Date'
+	fromColumn: product_launches_cleaned2.launch_date
+	toColumn: Date.Date
+
+relationship 'product_launches_cleaned2 to Market'
+	fromColumn: product_launches_cleaned2.country_id
+	toColumn: Market.'Market Code'
+
+relationship 'promotions_cleaned2 to Date'
+	fromColumn: promotions_cleaned2.start_date
+	toColumn: Date.Date
+
+relationship 'promotions_cleaned2 to Market'
+	fromColumn: promotions_cleaned2.country_id
+	toColumn: Market.'Market Code'
+
+relationship 'promotions_cleaned2 end date to Date'
+	isActive: false
+	fromColumn: promotions_cleaned2.end_date
+	toColumn: Date.Date
+
+relationship 'sales_transactions_view to product_master_cleaned'
+	fromColumn: sales_transactions_view.product_id
+	toColumn: product_master_cleaned.product_id
+
+relationship 'distribution_cleaned to product_master_cleaned'
+	fromColumn: distribution_cleaned.product_id
+	toColumn: product_master_cleaned.product_id
+
+relationship 'shelf_audits_cleaned to product_master_cleaned'
+	fromColumn: shelf_audits_cleaned.product_id
+	toColumn: product_master_cleaned.product_id
+
+relationship 'promotions_cleaned2 to product_master_cleaned'
+	fromColumn: promotions_cleaned2.product_id
+	toColumn: product_master_cleaned.product_id
+
+relationship 'product_launches_cleaned2 to product_master_cleaned'
+	fromColumn: product_launches_cleaned2.product_id
+	toColumn: product_master_cleaned.product_id
+
+relationship 'sales_transactions_view to Store'
+	fromColumn: sales_transactions_view.store_id
+	toColumn: Store.store_id
+
+relationship 'distribution_cleaned to Store'
+	fromColumn: distribution_cleaned.store_id
+	toColumn: Store.store_id
+
+relationship 'shelf_audits_cleaned to Store'
+	fromColumn: shelf_audits_cleaned.store_id
+	toColumn: Store.store_id
+
+relationship 'promotions_cleaned2 to Store'
+	fromColumn: promotions_cleaned2.store_id
+	toColumn: Store.store_id
+
+relationship 'shopper_insights_cleaned to Store'
+	fromColumn: shopper_insights_cleaned.store_id
+	toColumn: Store.store_id
+
+relationship 'product_master_cleaned to Category'
+	fromColumn: product_master_cleaned.category_id
+	toColumn: Category.category_id
+
+relationship 'market_competitor_cleaned to Category'
+	fromColumn: market_competitor_cleaned.category_id
+	toColumn: Category.category_id
+
+relationship 'shopper_insights_cleaned to Category'
+	fromColumn: shopper_insights_cleaned.category_id
+	toColumn: Category.category_id
+
+relationship 'shelf_audits_cleaned to Category'
+	isActive: false
+	fromColumn: shelf_audits_cleaned.category_id
+	toColumn: Category.category_id
+
+relationship 'sales_transactions_view to Channel'
+	fromColumn: sales_transactions_view.channel_id
+	toColumn: Channel.channel_id
+
+relationship 'distribution_cleaned to Channel'
+	fromColumn: distribution_cleaned.channel_id
+	toColumn: Channel.channel_id
+
+relationship 'shelf_audits_cleaned to Channel'
+	fromColumn: shelf_audits_cleaned.channel_id
+	toColumn: Channel.channel_id
+
+relationship 'promotions_cleaned2 to Channel'
+	fromColumn: promotions_cleaned2.channel_id
+	toColumn: Channel.channel_id
+
+relationship 'shopper_insights_cleaned to Channel'
+	fromColumn: shopper_insights_cleaned.channel_id
+	toColumn: Channel.channel_id
+
+relationship 'market_competitor_cleaned to Channel'
+	fromColumn: market_competitor_cleaned.channel_id
+	toColumn: Channel.channel_id
+
+relationship 'product_master_cleaned to Brand'
+	fromColumn: product_master_cleaned.brand_id
+	toColumn: Brand.brand_id
+
+relationship 'market_competitor_cleaned to Brand'
+	fromColumn: market_competitor_cleaned.brand_id
+	toColumn: Brand.brand_id
+
+relationship 'shopper_insights_cleaned to Brand'
+	fromColumn: shopper_insights_cleaned.brand_id
+	toColumn: Brand.brand_id
+
+relationship 'shopper_insights_cleaned preferred brand to Brand'
+	isActive: false
+	fromColumn: shopper_insights_cleaned.preferred_brand
+	toColumn: Brand.brand_id
+
+relationship 'shelf_audits_cleaned to Brand'
+	isActive: false
+	fromColumn: shelf_audits_cleaned.brand_id
+	toColumn: Brand.brand_id
+

@@ -1,0 +1,77 @@
+{
+  "name": "CommercialPerformance-b47149b1.json",
+  "dataColors": [
+    "#17566A",
+    "#2F75A8",
+    "#7A878E",
+    "#B45F06",
+    "#2E7D4F",
+    "#A4262C",
+    "#5B8FA3",
+    "#8A6D3B"
+  ],
+  "good": "#2E7D4F",
+  "neutral": "#7A878E",
+  "bad": "#A4262C",
+  "maximum": "#17566A",
+  "center": "#7FB0C2",
+  "minimum": "#F1F6F8",
+  "foreground": "#1F2A30",
+  "foregroundNeutralSecondary": "#55636B",
+  "background": "#FFFFFF",
+  "tableAccent": "#17566A",
+  "textClasses": {
+    "label": {
+      "fontSize": 11,
+      "fontFace": "Segoe UI",
+      "color": "#1F2A30"
+    },
+    "title": {
+      "fontSize": 14,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#1F2A30"
+    },
+    "callout": {
+      "fontSize": 24,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#17566A"
+    },
+    "header": {
+      "fontSize": 12,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#1F2A30"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "actionButtonSection": [
+          {
+            "show": false
+          }
+        ],
+        "visualTooltip": [
+          {
+            "fontSize": 11,
+            "fontFamily": "Segoe UI",
+            "background": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "titleFontColor": {
+              "solid": {
+                "color": "#55636B"
+              }
+            },
+            "valueFontColor": {
+              "solid": {
+                "color": "#1F2A30"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

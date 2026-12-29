@@ -1,0 +1,80 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.2.0/schema.json",
+  "name": "1d5d015087b3a7c636d7",
+  "displayName": "Market",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F5F7F8'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspace": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#FFFFFF'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "2bb49caf8969597795d3",
+      "target": "6527f600180018bf2c63",
+      "type": "NoFilter"
+    },
+    {
+      "source": "2bb49caf8969597795d3",
+      "target": "089214eb3ff2d92862e9",
+      "type": "NoFilter"
+    },
+    {
+      "source": "2bb49caf8969597795d3",
+      "target": "e6b732db833b755a8565",
+      "type": "NoFilter"
+    },
+    {
+      "source": "2bb49caf8969597795d3",
+      "target": "c7cb372f108538e55d0e",
+      "type": "NoFilter"
+    }
+  ]
+}

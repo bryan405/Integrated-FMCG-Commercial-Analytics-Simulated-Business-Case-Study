@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Regional Retal Analysis"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "cb5f4fde-e726-4023-9483-3f8f29d648af"
+  }
+}

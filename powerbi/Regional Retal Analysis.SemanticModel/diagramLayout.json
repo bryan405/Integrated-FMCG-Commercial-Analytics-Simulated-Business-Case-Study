@@ -1,0 +1,211 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 3126.39990234375,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 852.36163941535983,
+            "y": 25
+          },
+          "nodeIndex": "distribution_cleaned",
+          "nodeLineageTag": "545161e8-6525-40c9-bcae-997deea14ed9",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1136.3616394153598,
+            "y": 25
+          },
+          "nodeIndex": "market_competitor_cleaned",
+          "nodeLineageTag": "e2576847-929a-4360-87ab-5315fbab15a3",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": -41.129941727546026
+          },
+          "nodeIndex": "shelf_audits_cleaned",
+          "nodeLineageTag": "d59404e8-052c-452d-ad23-4602cf35410d",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1988.3616394153598,
+            "y": 25
+          },
+          "nodeIndex": "shopper_insights_cleaned",
+          "nodeLineageTag": "506a4798-83fe-43ab-ae02-f657763a376b",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2222.3616394153596,
+            "y": 33.064970863773
+          },
+          "nodeIndex": "product_launches_cleaned2",
+          "nodeLineageTag": "1a4221a1-713a-4a7e-8810-351b7a52fa2a",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2690.3616394153596,
+            "y": 39.113699011602762
+          },
+          "nodeIndex": "sales_transactions_view",
+          "nodeLineageTag": "61dfeef6-a131-4207-9742-e5a83cbb8beb",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2924.3616394153596,
+            "y": 40.12182036957438
+          },
+          "nodeIndex": "product_master_cleaned",
+          "nodeLineageTag": "e4bae017-6938-4629-b5e7-4ba80f1077fc",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3158.3616394153596,
+            "y": 54.625881048560188
+          },
+          "nodeIndex": "Date",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3442.3616394153596,
+            "y": 114.62588104856019
+          },
+          "nodeIndex": "Market",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3708.3616394153596,
+            "y": 174.62588104856019
+          },
+          "nodeIndex": "promotions_cleaned2",
+          "nodeLineageTag": "e9daa319-fca4-480a-8137-5b8dba903807",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3942.3616394153596,
+            "y": 193.87791138805312
+          },
+          "nodeIndex": "Category",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4226.36163941536,
+            "y": 193.87791138805312
+          },
+          "nodeIndex": "Channel",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4510.36163941536,
+            "y": 157.87791138805312
+          },
+          "nodeIndex": "Store",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4744.36163941536,
+            "y": 181.87791138805312
+          },
+          "nodeIndex": "Brand",
+          "nodeLineageTag": "150b1fb5-6664-495c-bd19-9d816d073b42",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4978.36163941536,
+            "y": 0
+          },
+          "nodeIndex": "KPI Measures",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

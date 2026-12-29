@@ -1,0 +1,43 @@
+brand_id,brand_name,category_id,brand_type
+BRD-01,Nescafe Classic,CAT-01,Nestlé
+BRD-03,Nestea Fresh,CAT-01,Nestlé
+BRD-02,Milo Active,CAT-01,Nestlé
+BRD-06,Bear Brand,CAT-02,Nestlé
+BRD-04,Nido Pure,CAT-02,Nestlé
+BRD-05,Carnation Cream,CAT-02,Nestlé
+BRD-07,Boost Vital,CAT-03,Nestlé
+BRD-08,Cerelac Care,CAT-03,Nestlé
+BRD-09,Ensure Plus,CAT-03,Nestlé
+BRD-10,KitKat Break,CAT-04,Nestlé
+BRD-12,Crunch Bite,CAT-04,Nestlé
+BRD-11,Smarties Joy,CAT-04,Nestlé
+BRD-15,Thomy Chef,CAT-05,Nestlé
+BRD-13,Maggi Kitchen,CAT-05,Nestlé
+BRD-14,Buitoni Casa,CAT-05,Nestlé
+BRD-16,Fitness Grain,CAT-06,Nestlé
+BRD-18,Cheerios Oat,CAT-06,Nestlé
+BRD-17,Nesquik Morning,CAT-06,Nestlé
+BRD-20,Friskies Vital,CAT-07,Nestlé
+BRD-19,Purina ProPlan,CAT-07,Nestlé
+BRD-21,Felix Savory,CAT-07,Nestlé
+BRD-C01,Jacobs,CAT-01,Competitor
+BRD-C02,Lavazza,CAT-01,Competitor
+BRD-C03,Folgers,CAT-01,Competitor
+BRD-C04,Danone,CAT-02,Competitor
+BRD-C05,Lactalis,CAT-02,Competitor
+BRD-C06,Fairlife,CAT-02,Competitor
+BRD-C07,Similac,CAT-03,Competitor
+BRD-C08,Enfamil,CAT-03,Competitor
+BRD-C09,Aptamil,CAT-03,Competitor
+BRD-C10,Cadbury,CAT-04,Competitor
+BRD-C11,Mars,CAT-04,Competitor
+BRD-C12,Ferrero,CAT-04,Competitor
+BRD-C13,Knorr,CAT-05,Competitor
+BRD-C14,Heinz,CAT-05,Competitor
+BRD-C15,Campbell,CAT-05,Competitor
+BRD-C16,Breakfast Competitor A,CAT-06,Competitor
+BRD-C17,Breakfast Competitor B,CAT-06,Competitor
+BRD-C18,Breakfast Competitor C,CAT-06,Competitor
+BRD-C19,Pedigree,CAT-07,Competitor
+BRD-C20,Whiskas,CAT-07,Competitor
+BRD-C21,Royal Canin,CAT-07,Competitor

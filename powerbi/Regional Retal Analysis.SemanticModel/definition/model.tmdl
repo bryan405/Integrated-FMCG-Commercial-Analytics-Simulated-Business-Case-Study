@@ -1,0 +1,33 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-PA
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["distribution_cleaned","market_competitor_cleaned","shelf_audits_cleaned","shopper_insights_cleaned","product_launches_cleaned2","sales_transactions_view","product_master_cleaned","promotions_cleaned2"]
+
+annotation PBI_ProTooling = ["DevMode","MCP-PBIModeling"]
+
+ref table distribution_cleaned
+ref table market_competitor_cleaned
+ref table shelf_audits_cleaned
+ref table shopper_insights_cleaned
+ref table product_launches_cleaned2
+ref table sales_transactions_view
+ref table product_master_cleaned
+ref table Date
+ref table Market
+ref table promotions_cleaned2
+ref table Store
+ref table Category
+ref table Channel
+ref table Brand
+ref table 'KPI Measures'
+
+ref cultureInfo en-US
+

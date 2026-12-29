@@ -1,0 +1,121 @@
+product_id,sku_code,product_name,brand_id,brand_name,category_id,category_name,subcategory,product_segment,package_size,package_unit,pack_type,standard_cost,recommended_retail_price,product_status,launch_date,country_of_origin,shelf_life_days
+PRD-0001,SKU-BEV-0001,Nescafe Peach Zero Sugar Iced Tea 330ml Can,BRD-01,Nescafe Classic,CAT-01,Beverages,Ready-to-Drink Tea,Health & Wellness,330.0,ml,Can,1.07,1.67,Active,2024-11-15,Germany,345
+PRD-0002,SKU-BEV-0002,Nestea Green Tea Honey Infusion 330ml Can,BRD-03,Nestea Fresh,CAT-01,Beverages,Ready-to-Drink Tea,Health & Wellness,330.0,ml,Can,1.13,1.65,Active,2025-05-22,Brazil,285
+PRD-0003,SKU-BEV-0003,Nestea 3-in-1 Creamy Choco Sachet 200g Tin,BRD-03,Nestea Fresh,CAT-01,Beverages,Cocoa Malt Drinks,Value,200.0,g,Tin,1.77,2.35,Active,2020-04-29,Spain,410
+PRD-0004,SKU-BEV-0004,Nestea Dark Cocoa Hot Chocolate Mix 400g Tin,BRD-03,Nestea Fresh,CAT-01,Beverages,Cocoa Malt Drinks,Premium,400.0,g,Tin,4.99,7.68,New,2026-10-22,Spain,440
+PRD-0005,SKU-BEV-0005,Nescafe Colombian Supremo Roast 250g Tin,BRD-01,Nescafe Classic,CAT-01,Beverages,Roast & Ground Coffee,Premium,250.0,g,Tin,6.97,10.4,Active,2022-03-06,Germany,440
+PRD-0006,SKU-BEV-0006,Nestea Morning House Blend Ground 500g Bag,BRD-03,Nestea Fresh,CAT-01,Beverages,Roast & Ground Coffee,Value,500.0,g,Bag,6.24,9.8,Active,2020-06-04,Germany,455
+PRD-0007,SKU-BEV-0007,Nestea Classic Rich Roast Coffee 200g Sachet Box,BRD-03,Nestea Fresh,CAT-01,Beverages,Instant Coffee,Core,200.0,g,Sachet Box,2.63,3.53,Active,2022-05-20,Australia,585
+PRD-0008,SKU-BEV-0008,Nescafe Green Tea Honey Infusion 330ml Bottle,BRD-01,Nescafe Classic,CAT-01,Beverages,Ready-to-Drink Tea,Health & Wellness,330.0,ml,Bottle,1.04,1.39,New,2026-11-11,Brazil,360
+PRD-0009,SKU-BEV-0009,Milo Classic Rich Roast Coffee 200g Pouch,BRD-02,Milo Active,CAT-01,Beverages,Instant Coffee,Core,200.0,g,Pouch,2.42,3.48,Active,2022-05-07,United States,615
+PRD-0010,SKU-BEV-0010,Nescafe Morning House Blend Ground 1000g Tin,BRD-01,Nescafe Classic,CAT-01,Beverages,Roast & Ground Coffee,Value,1000.0,g,Tin,11.24,15.37,Active,2025-08-21,Australia,515
+PRD-0011,SKU-BEV-0011,Nestea Decaf Smooth Instant Coffee 100g Jar,BRD-03,Nestea Fresh,CAT-01,Beverages,Instant Coffee,Specialty,100.0,g,Jar,2.04,2.7,Active,2023-05-31,Thailand,585
+PRD-0012,SKU-BEV-0012,Milo Peach Zero Sugar Iced Tea 330ml Bottle,BRD-02,Milo Active,CAT-01,Beverages,Ready-to-Drink Tea,Health & Wellness,330.0,ml,Bottle,1.06,1.47,New,2026-09-12,Spain,300
+PRD-0013,SKU-BEV-0013,Nescafe Classic Rich Roast Coffee 200g Jar,BRD-01,Nescafe Classic,CAT-01,Beverages,Instant Coffee,Core,200.0,g,Jar,2.48,3.76,Active,2022-01-01,Mexico,570
+PRD-0014,SKU-BEV-0014,Nestea Green Tea Honey Infusion 500ml Can,BRD-03,Nestea Fresh,CAT-01,Beverages,Ready-to-Drink Tea,Health & Wellness,500.0,ml,Can,1.42,2.04,Active,2024-11-20,Thailand,315
+PRD-0015,SKU-BEV-0015,Nescafe Classic Rich Roast Coffee 50g Jar,BRD-01,Nescafe Classic,CAT-01,Beverages,Instant Coffee,Core,50.0,g,Jar,0.9,1.16,Active,2021-09-14,Australia,555
+PRD-0016,SKU-BEV-0016,Milo Choco Malt Energy Powder 1kg Pouch,BRD-02,Milo Active,CAT-01,Beverages,Cocoa Malt Drinks,Core,1.0,kg,Pouch,4.92,6.55,Active,2020-03-26,Switzerland,515
+PRD-0017,SKU-BEV-0017,Nescafe Green Tea Honey Infusion 1.5L Can,BRD-01,Nescafe Classic,CAT-01,Beverages,Ready-to-Drink Tea,Health & Wellness,1.5,L,Can,2.3,3.6,New,2026-09-05,Germany,300
+PRD-0018,SKU-BEV-0018,Nescafe Choco Malt Energy Powder 400g Tin,BRD-01,Nescafe Classic,CAT-01,Beverages,Cocoa Malt Drinks,Core,400.0,g,Tin,3.98,6.06,Discontinued,2021-12-24,Thailand,395
+PRD-0019,SKU-BEV-0019,Nescafe 3-in-1 Creamy Choco Sachet 1kg Pouch,BRD-01,Nescafe Classic,CAT-01,Beverages,Cocoa Malt Drinks,Value,1.0,kg,Pouch,3.99,5.22,New,2026-07-25,Australia,410
+PRD-0020,SKU-BEV-0020,Milo Decaf Smooth Instant Coffee 100g Sachet Box,BRD-02,Milo Active,CAT-01,Beverages,Instant Coffee,Specialty,100.0,g,Sachet Box,2.07,2.92,Discontinued,2018-12-26,Switzerland,675
+PRD-0021,SKU-BEV-0021,Milo Morning House Blend Ground 250g Bag,BRD-02,Milo Active,CAT-01,Beverages,Roast & Ground Coffee,Value,250.0,g,Bag,3.78,5.4,Discontinued,2021-06-26,Brazil,365
+PRD-0022,SKU-BEV-0022,Nestea Espresso Intenso Ground 250g Bag,BRD-03,Nestea Fresh,CAT-01,Beverages,Roast & Ground Coffee,Premium,250.0,g,Bag,6.35,9.86,Active,2025-08-30,Thailand,395
+PRD-0023,SKU-DAI-0023,Bear Kinder 1+ Toddler Milk Powder 2.5kg Tin,BRD-06,Bear Brand,CAT-02,Dairy,Milk Powder,Specialty,2.5,kg,Tin,24.98,36.94,Active,2021-09-10,Brazil,485
+PRD-0024,SKU-DAI-0024,Bear Classic Evaporated Cooking Milk 370g Squeeze Bottle,BRD-06,Bear Brand,CAT-02,Dairy,Evaporated & Condensed Milk,Core,370.0,g,Squeeze Bottle,1.38,1.98,Discontinued,2020-09-29,Mexico,485
+PRD-0025,SKU-DAI-0025,Nido UHT Full Cream Family Milk 140ml Can,BRD-04,Nido Pure,CAT-02,Dairy,Sterilized Dairy Drinks,Value,140.0,ml,Can,0.33,0.44,Active,2026-03-15,Australia,240
+PRD-0026,SKU-DAI-0026,Bear Classic Evaporated Cooking Milk 170ml Can,BRD-06,Bear Brand,CAT-02,Dairy,Evaporated & Condensed Milk,Core,170.0,ml,Can,0.86,1.3,Active,2025-10-11,Brazil,380
+PRD-0027,SKU-DAI-0027,Carnation FortiGrow Full Cream Milk Powder 400g Tin,BRD-05,Carnation Cream,CAT-02,Dairy,Milk Powder,Core,400.0,g,Tin,6.3,9.76,Active,2020-12-29,Brazil,485
+PRD-0028,SKU-DAI-0028,Carnation UHT Full Cream Family Milk 140ml Can,BRD-05,Carnation Cream,CAT-02,Dairy,Sterilized Dairy Drinks,Value,140.0,ml,Can,0.33,0.51,Active,2021-08-09,France,225
+PRD-0029,SKU-DAI-0029,Carnation Sterilized Fortified Milk Can 1L Can,BRD-05,Carnation Cream,CAT-02,Dairy,Sterilized Dairy Drinks,Core,1.0,L,Can,1.03,1.38,Active,2025-05-02,Switzerland,225
+PRD-0030,SKU-DAI-0030,Nido Low Fat Evaporated Milk 170ml Can,BRD-04,Nido Pure,CAT-02,Dairy,Evaporated & Condensed Milk,Health & Wellness,170.0,ml,Can,0.92,1.27,Active,2021-05-29,United States,455
+PRD-0031,SKU-DAI-0031,Carnation Kinder 1+ Toddler Milk Powder 2.5kg Tin,BRD-05,Carnation Cream,CAT-02,Dairy,Milk Powder,Specialty,2.5,kg,Tin,25.52,34.74,New,2026-11-12,Mexico,485
+PRD-0032,SKU-DAI-0032,Nido Instant Skimmed Milk Powder 400g Tin,BRD-04,Nido Pure,CAT-02,Dairy,Milk Powder,Health & Wellness,400.0,g,Tin,7.74,10.74,Discontinued,2022-04-13,United States,455
+PRD-0033,SKU-DAI-0033,Carnation UHT Full Cream Family Milk 140ml Carton,BRD-05,Carnation Cream,CAT-02,Dairy,Sterilized Dairy Drinks,Value,140.0,ml,Carton,0.31,0.45,Discontinued,2023-02-01,Spain,180
+PRD-0034,SKU-DAI-0034,Carnation Sterilized Fortified Milk Can 200ml Carton,BRD-05,Carnation Cream,CAT-02,Dairy,Sterilized Dairy Drinks,Core,200.0,ml,Carton,0.47,0.71,Active,2020-03-16,Mexico,195
+PRD-0035,SKU-DAI-0035,Carnation Classic Evaporated Cooking Milk 170ml Can,BRD-05,Carnation Cream,CAT-02,Dairy,Evaporated & Condensed Milk,Core,170.0,ml,Can,0.74,1.17,Active,2020-05-11,Switzerland,530
+PRD-0036,SKU-DAI-0036,Nido Low Fat Evaporated Milk 170ml Squeeze Bottle,BRD-04,Nido Pure,CAT-02,Dairy,Evaporated & Condensed Milk,Health & Wellness,170.0,ml,Squeeze Bottle,1.04,1.39,Active,2020-06-25,United States,365
+PRD-0037,SKU-DAI-0037,Nido Chocolate Flavored Dairy Drink 140ml Can,BRD-04,Nido Pure,CAT-02,Dairy,Sterilized Dairy Drinks,Core,140.0,ml,Can,0.35,0.53,Active,2023-10-20,Spain,180
+PRD-0038,SKU-DAI-0038,Bear Classic Evaporated Cooking Milk 390g Can,BRD-06,Bear Brand,CAT-02,Dairy,Evaporated & Condensed Milk,Core,390.0,g,Can,1.53,2.29,Active,2021-09-26,Australia,500
+PRD-0039,SKU-DAI-0039,Carnation Chocolate Flavored Dairy Drink 200ml Can,BRD-05,Carnation Cream,CAT-02,Dairy,Sterilized Dairy Drinks,Core,200.0,ml,Can,0.52,0.68,Active,2022-12-01,Brazil,210
+PRD-0040,SKU-DAI-0040,Nido Sterilized Fortified Milk Can 1L Carton,BRD-04,Nido Pure,CAT-02,Dairy,Sterilized Dairy Drinks,Core,1.0,L,Carton,1.08,1.42,Active,2025-08-16,Switzerland,225
+PRD-0041,SKU-NUT-0041,Boost Glucose Control Nutrition Drink 850g Bottle,BRD-07,Boost Vital,CAT-03,Nutrition,Adult Nutritional Drinks,Specialty,850.0,g,Bottle,19.03,27.92,Active,2024-12-14,France,380
+PRD-0042,SKU-NUT-0042,Cerelac Wheat & Honey Infant Cereal 400g Box,BRD-08,Cerelac Care,CAT-03,Nutrition,Infant Cereals,Core,400.0,g,Box,3.27,4.25,Active,2020-05-06,United Kingdom,425
+PRD-0043,SKU-NUT-0043,Ensure High Protein Vanilla Shake 850g Tin,BRD-09,Ensure Plus,CAT-03,Nutrition,Adult Nutritional Drinks,Health & Wellness,850.0,g,Tin,16.15,22.25,Discontinued,2023-10-09,United States,425
+PRD-0044,SKU-NUT-0044,Cerelac Rice & Mixed Fruit Baby Cereal 250g Pouch,BRD-08,Cerelac Care,CAT-03,Nutrition,Infant Cereals,Core,250.0,g,Pouch,2.45,3.6,Active,2023-06-24,Thailand,410
+PRD-0045,SKU-NUT-0045,Boost Rice & Mixed Fruit Baby Cereal 250g Pouch,BRD-07,Boost Vital,CAT-03,Nutrition,Infant Cereals,Core,250.0,g,Pouch,2.51,3.57,New,2026-11-20,Switzerland,395
+PRD-0046,SKU-NUT-0046,Ensure Complete Balanced Nutrition Powder 400g Bottle,BRD-09,Ensure Plus,CAT-03,Nutrition,Adult Nutritional Drinks,Core,400.0,g,Bottle,7.11,10.62,Active,2020-04-02,Spain,485
+PRD-0047,SKU-NUT-0047,Boost High Protein Vanilla Shake 237ml Bottle,BRD-07,Boost Vital,CAT-03,Nutrition,Adult Nutritional Drinks,Health & Wellness,237.0,ml,Bottle,6.66,9.65,Active,2022-04-19,Australia,485
+PRD-0048,SKU-NUT-0048,Cerelac Complete Balanced Nutrition Powder 237ml Bottle,BRD-08,Cerelac Care,CAT-03,Nutrition,Adult Nutritional Drinks,Core,237.0,ml,Bottle,5.33,7.61,Active,2025-12-28,France,410
+PRD-0049,SKU-NUT-0049,Ensure Wheat & Honey Infant Cereal 250g Pouch,BRD-09,Ensure Plus,CAT-03,Nutrition,Infant Cereals,Core,250.0,g,Pouch,2.37,3.34,New,2026-08-19,Australia,440
+PRD-0050,SKU-NUT-0050,Boost Complete Balanced Nutrition Powder 237ml Bottle,BRD-07,Boost Vital,CAT-03,Nutrition,Adult Nutritional Drinks,Core,237.0,ml,Bottle,4.72,6.19,New,2026-11-25,United States,530
+PRD-0051,SKU-NUT-0051,Cerelac Oats & Prunes Stage 2 Cereal 250g Pouch,BRD-08,Cerelac Care,CAT-03,Nutrition,Infant Cereals,Specialty,250.0,g,Pouch,2.95,4.34,Active,2025-03-24,Spain,365
+PRD-0052,SKU-NUT-0052,Boost Plant-Based Pea Protein Shake 330ml Tub,BRD-07,Boost Vital,CAT-03,Nutrition,Protein & Recovery Shakes,Health & Wellness,330.0,ml,Tub,3.88,5.56,Active,2023-11-20,Brazil,270
+PRD-0053,SKU-NUT-0053,Cerelac Wheat & Honey Infant Cereal 400g Pouch,BRD-08,Cerelac Care,CAT-03,Nutrition,Infant Cereals,Core,400.0,g,Pouch,3.58,4.85,New,2026-09-21,France,440
+PRD-0054,SKU-NUT-0054,Ensure Chocolate Whey Recovery Drink 500g Bottle,BRD-09,Ensure Plus,CAT-03,Nutrition,Protein & Recovery Shakes,Premium,500.0,g,Bottle,6.25,9.42,Active,2023-07-06,United States,330
+PRD-0055,SKU-NUT-0055,Ensure Oats & Prunes Stage 2 Cereal 400g Pouch,BRD-09,Ensure Plus,CAT-03,Nutrition,Infant Cereals,Specialty,400.0,g,Pouch,4.34,5.66,Active,2020-09-14,Germany,410
+PRD-0056,SKU-NUT-0056,Cerelac Wheat & Honey Infant Cereal 250g Pouch,BRD-08,Cerelac Care,CAT-03,Nutrition,Infant Cereals,Core,250.0,g,Pouch,2.28,3.03,Active,2020-05-26,Brazil,395
+PRD-0057,SKU-CON-0057,KitKat Candy Coated Chocolate Lentils 250g Sharing Bag,BRD-10,KitKat Break,CAT-04,Confectionery,Sugar Confectionery & Candies,Core,250.0,g,Sharing Bag,0.76,1.16,Active,2025-01-15,United Kingdom,485
+PRD-0058,SKU-CON-0058,Crunch Hazelnut Praline Tablet 100g Foil Pack,BRD-12,Crunch Bite,CAT-04,Confectionery,Chocolate Tablets & Bars,Premium,100.0,g,Foil Pack,0.7,1.08,Active,2023-02-14,Thailand,330
+PRD-0059,SKU-CON-0059,Smarties Crispy Rice Milk Chocolate Bar 180g Foil Pack,BRD-11,Smarties Joy,CAT-04,Confectionery,Chocolate Tablets & Bars,Core,180.0,g,Foil Pack,0.78,1.04,Active,2024-06-27,Australia,360
+PRD-0060,SKU-CON-0060,Crunch Candy Coated Chocolate Lentils 38g Sharing Bag,BRD-12,Crunch Bite,CAT-04,Confectionery,Sugar Confectionery & Candies,Core,38.0,g,Sharing Bag,0.25,0.36,Active,2021-08-14,Australia,500
+PRD-0061,SKU-CON-0061,Smarties White Chocolate Cookies & Cream 100g Foil Pack,BRD-11,Smarties Joy,CAT-04,Confectionery,Chocolate Tablets & Bars,Core,100.0,g,Foil Pack,0.5,0.77,Active,2020-09-15,Mexico,330
+PRD-0062,SKU-CON-0062,Smarties Dark Chocolate Chunky Wafer 4units Wrapper,BRD-11,Smarties Joy,CAT-04,Confectionery,Wafer Bars,Premium,4.0,units,Wrapper,0.89,1.17,New,2026-10-02,United Kingdom,285
+PRD-0063,SKU-CON-0063,KitKat Crispy Rice Milk Chocolate Bar 45g Wrapper,BRD-10,KitKat Break,CAT-04,Confectionery,Chocolate Tablets & Bars,Core,45.0,g,Wrapper,0.25,0.35,Active,2021-02-09,Australia,315
+PRD-0064,SKU-CON-0064,Smarties Fruit Chews Party Sharing Bag 250g Tube,BRD-11,Smarties Joy,CAT-04,Confectionery,Sugar Confectionery & Candies,Value,250.0,g,Tube,0.63,0.97,Active,2022-02-18,Mexico,455
+PRD-0065,SKU-CON-0065,KitKat Crispy Rice Milk Chocolate Bar 180g Wrapper,BRD-10,KitKat Break,CAT-04,Confectionery,Chocolate Tablets & Bars,Core,180.0,g,Wrapper,0.68,0.97,New,2026-11-04,Spain,345
+PRD-0066,SKU-CON-0066,Crunch Matcha Green Tea Wafer Pack 8units Wrapper,BRD-12,Crunch Bite,CAT-04,Confectionery,Wafer Bars,Specialty,8.0,units,Wrapper,1.68,2.26,Active,2025-01-28,Mexico,285
+PRD-0067,SKU-CON-0067,Crunch Fruit Chews Party Sharing Bag 250g Sharing Bag,BRD-12,Crunch Bite,CAT-04,Confectionery,Sugar Confectionery & Candies,Value,250.0,g,Sharing Bag,0.57,0.79,Discontinued,2019-12-21,Australia,530
+PRD-0068,SKU-CON-0068,Crunch Candy Coated Chocolate Lentils 120g Tube,BRD-12,Crunch Bite,CAT-04,Confectionery,Sugar Confectionery & Candies,Core,120.0,g,Tube,0.44,0.61,Active,2021-02-11,Mexico,425
+PRD-0069,SKU-CON-0069,Crunch Crispy Rice Milk Chocolate Bar 100g Foil Pack,BRD-12,Crunch Bite,CAT-04,Confectionery,Chocolate Tablets & Bars,Core,100.0,g,Foil Pack,0.48,0.72,Active,2023-05-12,Mexico,315
+PRD-0070,SKU-CON-0070,KitKat Hazelnut Praline Tablet 100g Foil Pack,BRD-10,KitKat Break,CAT-04,Confectionery,Chocolate Tablets & Bars,Premium,100.0,g,Foil Pack,0.67,1.05,Active,2020-05-19,Germany,330
+PRD-0071,SKU-CON-0071,KitKat Matcha Green Tea Wafer Pack 8units Wrapper,BRD-10,KitKat Break,CAT-04,Confectionery,Wafer Bars,Specialty,8.0,units,Wrapper,1.83,2.48,Active,2025-09-19,Spain,315
+PRD-0072,SKU-CON-0072,Crunch White Chocolate Cookies & Cream 100g Foil Pack,BRD-12,Crunch Bite,CAT-04,Confectionery,Chocolate Tablets & Bars,Core,100.0,g,Foil Pack,0.48,0.66,Active,2021-09-23,Spain,300
+PRD-0073,SKU-CON-0073,Smarties Candy Coated Chocolate Lentils 38g Sharing Bag,BRD-11,Smarties Joy,CAT-04,Confectionery,Sugar Confectionery & Candies,Core,38.0,g,Sharing Bag,0.25,0.32,Active,2022-01-24,Spain,485
+PRD-0074,SKU-CON-0074,Smarties Crispy Rice Milk Chocolate Bar 45g Foil Pack,BRD-11,Smarties Joy,CAT-04,Confectionery,Chocolate Tablets & Bars,Core,45.0,g,Foil Pack,0.27,0.39,Active,2026-02-11,Spain,375
+PRD-0075,SKU-CUL-0075,Thomy 2-Minute Masala Instant Noodles 75g Cup,BRD-15,Thomy Chef,CAT-05,Culinary,Instant Noodles & Soups,Value,75.0,g,Cup,0.25,0.34,Discontinued,2018-12-11,Switzerland,315
+PRD-0076,SKU-CUL-0076,Maggi Chicken Bouillon Cubes 24units Box,BRD-13,Maggi Kitchen,CAT-05,Culinary,Bouillons & Seasonings,Core,24.0,units,Box,6.26,8.46,New,2026-10-16,Switzerland,425
+PRD-0077,SKU-CUL-0077,Buitoni 2-Minute Masala Instant Noodles 75g Cup,BRD-14,Buitoni Casa,CAT-05,Culinary,Instant Noodles & Soups,Value,75.0,g,Cup,0.25,0.36,Active,2022-03-10,United Kingdom,360
+PRD-0078,SKU-CUL-0078,Thomy Chicken Bouillon Cubes 80g Jar,BRD-15,Thomy Chef,CAT-05,Culinary,Bouillons & Seasonings,Core,80.0,g,Jar,0.38,0.51,Active,2025-09-01,Switzerland,365
+PRD-0079,SKU-CUL-0079,Maggi Rich Tomato & Basil Pasta Sauce 200g Bottle,BRD-13,Maggi Kitchen,CAT-05,Culinary,Cooking Sauces & Condiments,Premium,200.0,g,Bottle,1.64,2.47,Active,2021-02-16,Germany,405
+PRD-0080,SKU-CUL-0080,Buitoni Rich Tomato & Basil Pasta Sauce 500ml Squeeze Pouch,BRD-14,Buitoni Casa,CAT-05,Culinary,Cooking Sauces & Condiments,Premium,500.0,ml,Squeeze Pouch,3.04,4.56,New,2026-10-20,Australia,405
+PRD-0081,SKU-CUL-0081,Maggi All-Purpose Liquid Seasoning 8units Box,BRD-13,Maggi Kitchen,CAT-05,Culinary,Bouillons & Seasonings,Core,8.0,units,Box,1.92,2.82,Active,2022-12-10,Australia,515
+PRD-0082,SKU-CUL-0082,Buitoni 2-Minute Masala Instant Noodles 5units Pouch,BRD-14,Buitoni Casa,CAT-05,Culinary,Instant Noodles & Soups,Value,5.0,units,Pouch,0.76,1.09,Active,2023-09-19,Germany,345
+PRD-0083,SKU-CUL-0083,Thomy Creamy Garlic Mayonnaise 500ml Bottle,BRD-15,Thomy Chef,CAT-05,Culinary,Cooking Sauces & Condiments,Core,500.0,ml,Bottle,2.04,3.12,New,2026-07-10,Switzerland,345
+PRD-0084,SKU-CUL-0084,Thomy 2-Minute Masala Instant Noodles 375g Pouch,BRD-15,Thomy Chef,CAT-05,Culinary,Instant Noodles & Soups,Value,375.0,g,Pouch,0.66,0.88,Active,2022-08-12,Switzerland,360
+PRD-0085,SKU-CUL-0085,Thomy Sweet Chili Dipping Sauce 350g Bottle,BRD-15,Thomy Chef,CAT-05,Culinary,Cooking Sauces & Condiments,Core,350.0,g,Bottle,1.55,2.26,Active,2020-08-02,United Kingdom,405
+PRD-0086,SKU-CUL-0086,Buitoni Cream of Mushroom Instant Soup 375g Multipack,BRD-14,Buitoni Casa,CAT-05,Culinary,Instant Noodles & Soups,Core,375.0,g,Multipack,0.82,1.05,Active,2022-10-28,Brazil,360
+PRD-0087,SKU-CUL-0087,Buitoni All-Purpose Liquid Seasoning 24units Box,BRD-14,Buitoni Casa,CAT-05,Culinary,Bouillons & Seasonings,Core,24.0,units,Box,5.89,7.94,New,2026-07-09,Australia,515
+PRD-0088,SKU-CUL-0088,Maggi Sweet Chili Dipping Sauce 350g Bottle,BRD-13,Maggi Kitchen,CAT-05,Culinary,Cooking Sauces & Condiments,Core,350.0,g,Bottle,1.71,2.28,Active,2023-07-17,France,330
+PRD-0089,SKU-CUL-0089,Thomy Creamy Garlic Mayonnaise 200g Bottle,BRD-15,Thomy Chef,CAT-05,Culinary,Cooking Sauces & Condiments,Core,200.0,g,Bottle,1.13,1.58,Active,2021-11-18,Mexico,390
+PRD-0090,SKU-CUL-0090,Thomy Rich Tomato & Basil Pasta Sauce 350g Squeeze Pouch,BRD-15,Thomy Chef,CAT-05,Culinary,Cooking Sauces & Condiments,Premium,350.0,g,Squeeze Pouch,2.6,3.44,Active,2026-03-31,Germany,330
+PRD-0091,SKU-CUL-0091,Buitoni Rich Tomato & Basil Pasta Sauce 500ml Bottle,BRD-14,Buitoni Casa,CAT-05,Culinary,Cooking Sauces & Condiments,Premium,500.0,ml,Bottle,3.09,4.06,Active,2022-04-20,Mexico,390
+PRD-0092,SKU-CUL-0092,Buitoni Sweet Chili Dipping Sauce 500ml Squeeze Pouch,BRD-14,Buitoni Casa,CAT-05,Culinary,Cooking Sauces & Condiments,Core,500.0,ml,Squeeze Pouch,2.34,3.61,Active,2021-05-08,United Kingdom,330
+PRD-0093,SKU-BRE-0093,Fitness Multigrain O's Family Cereal 300g Box,BRD-16,Fitness Grain,CAT-06,Breakfast,Whole Grain Flakes,Core,300.0,g,Box,2.08,3.07,Active,2020-06-06,United States,345
+PRD-0094,SKU-BRE-0094,Cheerios Red Berries Whole Grain Cereal 450g Box,BRD-18,Cheerios Oat,CAT-06,Breakfast,Whole Grain Flakes,Premium,450.0,g,Box,4.48,6.48,Active,2020-07-22,Australia,360
+PRD-0095,SKU-BRE-0095,Fitness Whole Grain Wheat & Honey Flakes 450g Box,BRD-16,Fitness Grain,CAT-06,Breakfast,Whole Grain Flakes,Health & Wellness,450.0,g,Box,3.69,4.99,Active,2023-01-18,Switzerland,420
+PRD-0096,SKU-BRE-0096,Nesquik Red Berries Whole Grain Cereal 300g Box,BRD-17,Nesquik Morning,CAT-06,Breakfast,Whole Grain Flakes,Premium,300.0,g,Box,2.94,4.55,Active,2025-01-08,Mexico,315
+PRD-0097,SKU-BRE-0097,Fitness Quick Cooking Rolled Oats 1kg Box,BRD-16,Fitness Grain,CAT-06,Breakfast,Oats & Granola,Value,1.0,kg,Box,3.58,5.26,Active,2021-07-01,France,285
+PRD-0098,SKU-BRE-0098,Nesquik Whole Grain Wheat & Honey Flakes 450g Box,BRD-17,Nesquik Morning,CAT-06,Breakfast,Whole Grain Flakes,Health & Wellness,450.0,g,Box,3.58,4.96,New,2026-08-21,Mexico,315
+PRD-0099,SKU-BRE-0099,Cheerios Honey Nut Crunch Loops 550g Box,BRD-18,Cheerios Oat,CAT-06,Breakfast,Kids Chocolate & Honey Cereals,Core,550.0,g,Box,3.32,5.14,Active,2020-02-16,United Kingdom,315
+PRD-0100,SKU-BRE-0100,Fitness Red Berries Whole Grain Cereal 650g Box,BRD-16,Fitness Grain,CAT-06,Breakfast,Whole Grain Flakes,Premium,650.0,g,Box,5.96,9.02,Active,2023-11-28,Thailand,390
+PRD-0101,SKU-BRE-0101,Nesquik Choco Puffs Breakfast Cereal 375g Pouch,BRD-17,Nesquik Morning,CAT-06,Breakfast,Kids Chocolate & Honey Cereals,Core,375.0,g,Pouch,2.46,3.21,Active,2025-10-06,Australia,315
+PRD-0102,SKU-BRE-0102,Fitness Quick Cooking Rolled Oats 1kg Pouch,BRD-16,Fitness Grain,CAT-06,Breakfast,Oats & Granola,Value,1.0,kg,Pouch,3.18,4.93,Active,2025-07-12,United States,285
+PRD-0103,SKU-BRE-0103,Cheerios Red Berries Whole Grain Cereal 300g Box,BRD-18,Cheerios Oat,CAT-06,Breakfast,Whole Grain Flakes,Premium,300.0,g,Box,3.2,4.1,Active,2021-05-21,Australia,405
+PRD-0104,SKU-BRE-0104,Nesquik Crunchy Almond & Raisin Granola 1kg Box,BRD-17,Nesquik Morning,CAT-06,Breakfast,Oats & Granola,Premium,1.0,kg,Box,5.38,7.96,Active,2023-10-27,United Kingdom,360
+PRD-0105,SKU-BRE-0105,Cheerios Quick Cooking Rolled Oats 1kg Pouch,BRD-18,Cheerios Oat,CAT-06,Breakfast,Oats & Granola,Value,1.0,kg,Pouch,3.1,4.12,Active,2020-05-01,Brazil,345
+PRD-0106,SKU-BRE-0106,Fitness Choco Puffs Breakfast Cereal 375g Pouch,BRD-16,Fitness Grain,CAT-06,Breakfast,Kids Chocolate & Honey Cereals,Core,375.0,g,Pouch,2.42,3.6,Active,2023-05-21,Thailand,420
+PRD-0107,SKU-PET-0107,Friskies Dental Chew Sticks for Dogs 85g Multipack,BRD-20,Friskies Vital,CAT-07,PetCare,Wet Pet Food & Treats,Specialty,85.0,g,Multipack,0.47,0.63,Active,2021-08-05,France,675
+PRD-0108,SKU-PET-0108,Purina Ocean Fish & Tuna Dry Cat Food 1.2kg Bag,BRD-19,Purina ProPlan,CAT-07,PetCare,Dry Cat Food,Core,1.2,kg,Bag,9.55,12.9,Discontinued,2018-06-25,Australia,365
+PRD-0109,SKU-PET-0109,Felix Ocean Fish & Tuna Dry Cat Food 1.2kg Bag,BRD-21,Felix Savory,CAT-07,PetCare,Dry Cat Food,Core,1.2,kg,Bag,8.98,13.51,Active,2021-06-24,United Kingdom,395
+PRD-0110,SKU-PET-0110,Felix Salmon & Trout Wet Cat Multipack 400g Pouch,BRD-21,Felix Savory,CAT-07,PetCare,Wet Pet Food & Treats,Premium,400.0,g,Pouch,1.62,2.49,Active,2021-11-10,France,615
+PRD-0111,SKU-PET-0111,Purina Small Breed Chicken Kibble 7.5kg Bag,BRD-19,Purina ProPlan,CAT-07,PetCare,Dry Dog Food,Core,7.5,kg,Bag,54.13,78.52,Active,2023-03-17,Spain,485
+PRD-0112,SKU-PET-0112,Friskies Adult Salmon & Rice Dry Dog Food 1.5kg Bag,BRD-20,Friskies Vital,CAT-07,PetCare,Dry Dog Food,Premium,1.5,kg,Bag,14.32,19.91,Active,2025-02-20,Spain,485
+PRD-0113,SKU-PET-0113,Felix Adult Salmon & Rice Dry Dog Food 15kg Bag,BRD-21,Felix Savory,CAT-07,PetCare,Dry Dog Food,Premium,15.0,kg,Bag,147.37,199.42,Active,2020-08-16,France,500
+PRD-0114,SKU-PET-0114,Felix Dental Chew Sticks for Dogs 400g Pouch,BRD-21,Felix Savory,CAT-07,PetCare,Wet Pet Food & Treats,Specialty,400.0,g,Pouch,1.59,2.22,Active,2020-04-12,United States,600
+PRD-0115,SKU-PET-0115,Felix Adult Salmon & Rice Dry Dog Food 3kg Bag,BRD-21,Felix Savory,CAT-07,PetCare,Dry Dog Food,Premium,3.0,kg,Bag,32.54,47.81,Active,2026-04-14,Thailand,455
+PRD-0116,SKU-PET-0116,Purina Small Breed Chicken Kibble 1.5kg Bag,BRD-19,Purina ProPlan,CAT-07,PetCare,Dry Dog Food,Core,1.5,kg,Bag,11.06,15.82,Discontinued,2023-03-17,Mexico,530
+PRD-0117,SKU-PET-0117,Felix Ocean Fish & Tuna Dry Cat Food 6kg Bag,BRD-21,Felix Savory,CAT-07,PetCare,Dry Cat Food,Core,6.0,kg,Bag,46.77,66.78,Active,2021-01-10,Mexico,410
+PRD-0118,SKU-PET-0118,Felix Dental Chew Sticks for Dogs 85g Can,BRD-21,Felix Savory,CAT-07,PetCare,Wet Pet Food & Treats,Specialty,85.0,g,Can,0.44,0.66,Active,2020-09-27,United States,555
+PRD-0119,SKU-PET-0119,Friskies Ocean Fish & Tuna Dry Cat Food 3kg Bag,BRD-20,Friskies Vital,CAT-07,PetCare,Dry Cat Food,Core,3.0,kg,Bag,22.29,28.69,New,2026-09-20,United Kingdom,500
+PRD-0120,SKU-PET-0120,Purina Dental Chew Sticks for Dogs 400g Multipack,BRD-19,Purina ProPlan,CAT-07,PetCare,Wet Pet Food & Treats,Specialty,400.0,g,Multipack,1.51,2.01,Active,2022-09-17,Thailand,720

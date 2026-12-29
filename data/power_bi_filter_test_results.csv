@@ -1,0 +1,11 @@
+filter,values_tested,comparisons,mismatches,tables_filtered,result
+total,1,8,0,No filter,PASS
+market,7,56,0,Sales; Distribution; Competitor; Shopper; Shelf audits; Promotions; Launches,PASS
+month,48,384,0,Sales; Distribution; Competitor; Shopper; Shelf audits; Promotions; Launches,PASS
+category,8,64,0,Sales; Distribution; Competitor; Shopper; Shelf audits; Promotions; Launches,PASS
+channel,6,48,0,Sales; Distribution; Competitor; Shopper; Shelf audits; Promotions,PASS
+store,120,960,0,Sales; Distribution; Shopper; Shelf audits; Promotions,PASS
+product,121,968,0,Sales; Distribution; Shelf audits; Promotions; Launches,PASS
+brand,22,176,0,Sales; Distribution; Shelf audits; Promotions; Launches,PASS
+market_month,336,2688,0,Sales; Distribution; Competitor; Shopper; Shelf audits; Promotions; Launches,PASS
+category_channel,48,384,0,Sales; Distribution; Competitor; Shopper; Shelf audits; Promotions,PASS

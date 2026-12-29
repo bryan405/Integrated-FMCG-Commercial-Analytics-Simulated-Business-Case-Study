@@ -1,0 +1,232 @@
+table shelf_audits_cleaned
+	lineageTag: d59404e8-052c-452d-ad23-4602cf35410d
+
+	column audit_id
+		dataType: string
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: 42fa2331-89e0-44a8-94b7-a3ee524d15be
+		summarizeBy: none
+		sourceColumn: audit_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column audit_date
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: 62e96921-941b-4562-9bfe-59988c2fc651
+		summarizeBy: none
+		sourceColumn: audit_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column country_id
+		dataType: string
+		isHidden
+		lineageTag: e2cbe684-64fc-4376-b29a-ed42ec722535
+		summarizeBy: none
+		sourceColumn: country_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_id
+		dataType: string
+		isHidden
+		lineageTag: d5e1be20-e54a-49c2-a8fa-c8b1ffea30ba
+		summarizeBy: none
+		sourceColumn: store_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column channel_id
+		dataType: string
+		isHidden
+		lineageTag: 65d23d68-5e0b-4019-b212-1398d3a45490
+		summarizeBy: none
+		sourceColumn: channel_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: string
+		isHidden
+		lineageTag: 0d44d9f6-647b-4c0d-8a22-d438957c8e9d
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Inactive link to Brand; a measure must activate it to include competitor rows.
+	column brand_id
+		dataType: string
+		isHidden
+		lineageTag: cf840df4-10bd-4c9f-810d-4c8a4aa59b27
+		summarizeBy: none
+		sourceColumn: brand_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column brand_type
+		dataType: string
+		lineageTag: 6bdebfb0-0591-4ae4-aefb-40fc23489821
+		summarizeBy: none
+		sourceColumn: brand_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_id
+		dataType: string
+		isHidden
+		lineageTag: bd8b22d6-6536-496c-8b9b-b88aabef2d9b
+		summarizeBy: none
+		sourceColumn: category_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column shelf_position
+		dataType: string
+		lineageTag: 478f79a5-636a-435b-862a-593e5659d999
+		summarizeBy: none
+		sourceColumn: shelf_position
+
+		annotation SummarizationSetBy = Automatic
+
+	column shelf_level
+		dataType: string
+		lineageTag: f52b1b5e-9a58-4200-affc-fe612f74629f
+		summarizeBy: none
+		sourceColumn: shelf_level
+
+		annotation SummarizationSetBy = Automatic
+
+	column facings
+		dataType: int64
+		formatString: 0
+		lineageTag: a68a1dc7-cef5-4f29-86dc-bc804547a48f
+		summarizeBy: sum
+		sourceColumn: facings
+
+		annotation SummarizationSetBy = Automatic
+
+	column shelf_share_percentage
+		dataType: double
+		lineageTag: 86f85760-0816-4901-9430-85599213e58c
+		summarizeBy: none
+		sourceColumn: shelf_share_percentage
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column price_tag_present
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: ce3c6c54-dcc6-444b-a6a5-c5b941ef8d54
+		summarizeBy: none
+		sourceColumn: price_tag_present
+
+		annotation SummarizationSetBy = Automatic
+
+	column promotional_display
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 9eab8e89-0e07-4716-9e80-c74b25406caf
+		summarizeBy: none
+		sourceColumn: promotional_display
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_on_shelf
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: d39019ff-58e5-4ad2-a304-ac652414f7af
+		summarizeBy: none
+		sourceColumn: product_on_shelf
+
+		annotation SummarizationSetBy = Automatic
+
+	column out_of_stock
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 77dfc0e8-3c76-41c7-95c5-6c0d3537726e
+		summarizeBy: none
+		sourceColumn: out_of_stock
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Layout compliance score, 0 to 100. Out-of-stock rows score 0, so average only rows where product_on_shelf is TRUE.
+	column planogram_compliance
+		dataType: double
+		lineageTag: 4259e312-ce5b-4ce3-aabf-f2d650ad00dc
+		summarizeBy: none
+		sourceColumn: planogram_compliance
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column execution_score
+		dataType: double
+		lineageTag: 33ad9153-4215-470d-b167-22577743bdf1
+		summarizeBy: none
+		sourceColumn: execution_score
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column brand_name
+		dataType: string
+		lineageTag: 15e3465c-6647-47fa-bb30-5d0e27d171b0
+		summarizeBy: none
+		sourceColumn: brand_name
+
+	/// Country, then channel, then store. Each store belongs to one country and one channel in this table.
+	hierarchy 'Country Channel Store'
+		isHidden
+		lineageTag: 421a68c9-6c80-4d1e-af1b-6e41616700f6
+
+		level Country
+			lineageTag: 093041f2-aae4-45de-a83d-00b268deb79d
+			column: country_id
+
+		level Channel
+			lineageTag: a015f6da-f5c6-4a24-a304-e10534080892
+			column: channel_id
+
+		level Store
+			lineageTag: acde0799-33ef-4d7c-b5f8-d14610436481
+			column: store_id
+
+	/// Category, then brand, then product code. Competitor rows have no product code.
+	hierarchy 'Category Brand Product'
+		isHidden
+		lineageTag: 61145aa8-b1a8-423a-ab3d-05585b67c92d
+
+		level Category
+			lineageTag: 303e254e-e20d-4850-834c-7da3a1db49a3
+			column: category_id
+
+		level Brand
+			lineageTag: 0ea9d1fc-6f00-40da-a149-18010d909e61
+			column: brand_id
+
+		level Product
+			lineageTag: d7208f91-60ba-474f-9ab2-5259aac8a838
+			column: product_id
+
+	partition shelf_audits_cleaned = m
+		mode: import
+		source =
+				let
+				    Source = LoadConformedCsv("shelf_audits")
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

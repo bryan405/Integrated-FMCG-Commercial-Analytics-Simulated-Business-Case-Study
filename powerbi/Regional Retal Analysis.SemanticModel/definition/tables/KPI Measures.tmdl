@@ -1,0 +1,999 @@
+/// All approved KPI measures, grouped in folders. Holds no data.
+table 'KPI Measures'
+	lineageTag: 5ce0eaf8-e352-4474-9844-8dfcd7fcea29
+
+	/// Sales value before discounts, in US dollars. Note: Exchange rates are illustrative.
+	measure 'Gross Sales' =
+			SUMX (
+			    'sales_transactions_view',
+			    'sales_transactions_view'[gross_sales] * 'sales_transactions_view'[exchange_rate_to_usd]
+			)
+		formatString: \$#,##0;-\$#,##0;\$0
+		displayFolder: Sales Performance
+		lineageTag: 99b8f75a-9a1b-4885-aa0d-364ee9685628
+
+	/// Value of discounts given, in US dollars. Note: Exchange rates are illustrative.
+	measure 'Total Discounts' =
+			SUMX (
+			    'sales_transactions_view',
+			    'sales_transactions_view'[discount_amount] * 'sales_transactions_view'[exchange_rate_to_usd]
+			)
+		formatString: \$#,##0;-\$#,##0;\$0
+		displayFolder: Sales Performance
+		lineageTag: 8717b6a1-07f0-498e-aa2e-254bf65bba65
+
+	/// Gross sales less discounts, in US dollars. Note: Exchange rates are illustrative. Returns and rebates are not in the data.
+	measure 'Net Sales' = SUM ( 'sales_transactions_view'[net_sales_usd] )
+		formatString: \$#,##0;-\$#,##0;\$0
+		displayFolder: Sales Performance;Executive KPIs
+		lineageTag: a2c1fbea-1419-47f3-9923-2d37ac9e0603
+
+	/// Number of units sold. Note: Pack sizes differ between products.
+	measure 'Total Units' = SUM ( 'sales_transactions_view'[units_sold] )
+		formatString: #,##0
+		displayFolder: Sales Performance;Executive KPIs
+		lineageTag: a5e99ff3-9851-404a-afa8-220991f092b5
+
+	/// Average net price of one unit, in US dollars. Note: Product mix changes the result. Compare within one category.
+	measure 'Average Selling Price' = DIVIDE ( [Net Sales], [Total Units] )
+		formatString: \$#,##0.00;-\$#,##0.00;\$0.00
+		displayFolder: Sales Performance
+		lineageTag: 7cd86963-96b0-46cb-9f5e-f42a2d7a3973
+
+	/// Share of gross sales given as discounts, on all sales.
+	measure 'Sales Discount %' = DIVIDE ( [Total Discounts], [Gross Sales] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Sales Performance
+		lineageTag: 4740135f-584c-40df-b270-69704f6c5029
+
+	/// Share of total company net sales in the same period. Note: Always compares with the whole company, not with the visible selection.
+	measure 'Sales Contribution %' =
+			DIVIDE (
+			    [Net Sales],
+			    CALCULATE (
+			        [Net Sales],
+			        REMOVEFILTERS ( 'Market' ),
+			        REMOVEFILTERS ( 'Channel' ),
+			        REMOVEFILTERS ( 'Store' ),
+			        REMOVEFILTERS ( 'Category' ),
+			        REMOVEFILTERS ( 'Brand' ),
+			        REMOVEFILTERS ( 'product_master_cleaned' )
+			    )
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Sales Performance
+		lineageTag: 5515f8e7-f5aa-48fe-a23b-fd38a86152d1
+
+	/// Net sales less cost of goods sold, in US dollars, before campaign cost. Note: Not net profit: campaign cost, returns and trade terms are excluded.
+	measure 'Gross Profit' =
+			SUMX (
+			    'sales_transactions_view',
+			    'sales_transactions_view'[gross_profit] * 'sales_transactions_view'[exchange_rate_to_usd]
+			)
+		formatString: \$#,##0;-\$#,##0;\$0
+		displayFolder: Profitability;Executive KPIs
+		lineageTag: 8747ad54-4bf6-4b5c-92cf-e1bcef2551ca
+
+	/// Cost of the units sold, in US dollars. Note: Exchange rates are illustrative.
+	measure 'Cost of Goods Sold' =
+			SUMX (
+			    'sales_transactions_view',
+			    'sales_transactions_view'[cost_of_goods_sold] * 'sales_transactions_view'[exchange_rate_to_usd]
+			)
+		formatString: \$#,##0;-\$#,##0;\$0
+		displayFolder: Profitability
+		lineageTag: 230567f6-63ec-4d8f-b74f-0c1e60f5e2ca
+
+	/// Gross profit as a share of net sales. Note: Before campaign cost.
+	measure 'Gross Profit Margin %' = DIVIDE ( [Gross Profit], [Net Sales] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Profitability;Executive KPIs
+		lineageTag: f3afd508-2aa6-4ace-bc43-e2258e312d6d
+
+	/// Share of total company gross profit in the same period. Note: Always compares with the whole company, not with the visible selection.
+	measure 'Gross Profit Contribution %' =
+			DIVIDE (
+			    [Gross Profit],
+			    CALCULATE (
+			        [Gross Profit],
+			        REMOVEFILTERS ( 'Market' ),
+			        REMOVEFILTERS ( 'Channel' ),
+			        REMOVEFILTERS ( 'Store' ),
+			        REMOVEFILTERS ( 'Category' ),
+			        REMOVEFILTERS ( 'Brand' ),
+			        REMOVEFILTERS ( 'product_master_cleaned' )
+			    )
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Profitability
+		lineageTag: 53278c9c-2222-4e4e-bdaf-9fca2d1dcf20
+
+	/// First date in the sales data.
+	measure 'First Sales Date' = CALCULATE ( MIN ( 'sales_transactions_view'[transaction_date] ), REMOVEFILTERS () )
+		formatString: yyyy-mm-dd
+		isHidden
+		displayFolder: Time Intelligence
+		lineageTag: 8ed1e235-ffc7-4e82-a1e3-1c061c91bf44
+
+	/// Last date in the sales data.
+	measure 'Last Sales Date' = CALCULATE ( MAX ( 'sales_transactions_view'[transaction_date] ), REMOVEFILTERS () )
+		formatString: yyyy-mm-dd
+		isHidden
+		displayFolder: Time Intelligence
+		lineageTag: 87e222c5-2ac3-48b3-ba49-0e10d8d44f06
+
+	/// Net sales in the month before the selected month. Note: Blank for December 2023, the first month.
+	measure 'Previous Month Sales' =
+			VAR _lastDate = [Last Sales Date]
+			RETURN
+			    IF (
+			        HASONEVALUE ( 'Date'[Year Month Key] ) && MIN ( 'Date'[Date] ) <= _lastDate,
+			        CALCULATE ( [Net Sales], DATEADD ( 'Date'[Date], -1, MONTH ) )
+			    )
+		formatString: \$#,##0;-\$#,##0;\$0
+		displayFolder: Time Intelligence
+		lineageTag: 3918f44a-c2de-4094-ab03-9c8ce361ebc7
+
+	/// Net sales on dates that have sales data one year earlier. Note: Dates before December 2024 have no earlier year, so they are left out of both sides.
+	measure 'Current Comparable Sales' =
+			VAR _firstComparable = EDATE ( [First Sales Date], 12 )
+			VAR _lastDate = [Last Sales Date]
+			VAR _dates =
+			    CALCULATETABLE (
+			        VALUES ( 'Date'[Date] ),
+			        KEEPFILTERS ( 'Date'[Date] >= _firstComparable && 'Date'[Date] <= _lastDate )
+			    )
+			RETURN
+			    CALCULATE ( [Net Sales], _dates )
+		formatString: \$#,##0;-\$#,##0;\$0
+		isHidden
+		displayFolder: Time Intelligence
+		lineageTag: 54ed4241-5c14-420e-a497-aa49b7ccab52
+
+	/// Net sales on the same dates one year earlier, only where both years have data. Note: Dates before December 2024 have no earlier year, so they are left out of both sides.
+	measure 'Previous Year Comparable Sales' =
+			VAR _firstComparable = EDATE ( [First Sales Date], 12 )
+			VAR _lastDate = [Last Sales Date]
+			VAR _dates =
+			    CALCULATETABLE (
+			        VALUES ( 'Date'[Date] ),
+			        KEEPFILTERS ( 'Date'[Date] >= _firstComparable && 'Date'[Date] <= _lastDate )
+			    )
+			RETURN
+			    CALCULATE ( [Net Sales], SAMEPERIODLASTYEAR ( _dates ) )
+		formatString: \$#,##0;-\$#,##0;\$0
+		displayFolder: Time Intelligence
+		lineageTag: 3cef005b-c7df-4751-a36c-33ac270cd05b
+
+	/// Net sales from 1 January to the end of the selected period. Note: Calendar year, as no financial calendar was supplied. 2023 holds December only and 2026 ends in November.
+	measure 'Year-to-Date Sales' =
+			VAR _lastDate = [Last Sales Date]
+			RETURN
+			    IF (
+			        MIN ( 'Date'[Date] ) <= _lastDate,
+			        TOTALYTD ( [Net Sales], 'Date'[Date] )
+			    )
+		formatString: \$#,##0;-\$#,##0;\$0
+		displayFolder: Time Intelligence;Executive KPIs
+		lineageTag: 4766ada4-4847-461e-a90c-588bbb7a4a2f
+
+	/// Net sales in the 3 calendar months ending with the selected period. Note: Blank until 3 full months exist: first shown for February 2024. With no date filter, shows the latest 3 months.
+	measure 'Rolling 3-Month Sales' =
+			VAR _firstDate = [First Sales Date]
+			VAR _lastDate = [Last Sales Date]
+			VAR _end = MIN ( MAX ( 'Date'[Date] ), _lastDate )
+			VAR _start = EOMONTH ( _end, -3 ) + 1
+			RETURN
+			    IF (
+			        MIN ( 'Date'[Date] ) <= _lastDate && _start >= _firstDate,
+			        CALCULATE ( [Net Sales], DATESBETWEEN ( 'Date'[Date], _start, _end ) )
+			    )
+		formatString: \$#,##0;-\$#,##0;\$0
+		displayFolder: Time Intelligence
+		lineageTag: d2df672b-63f1-431a-9c8e-a6eed7bbfee0
+
+	/// Net sales in the 12 calendar months ending with the selected period. Note: Blank until 12 full months exist: first shown for November 2024. With no date filter, shows the latest 12 months.
+	measure 'Rolling 12-Month Sales' =
+			VAR _firstDate = [First Sales Date]
+			VAR _lastDate = [Last Sales Date]
+			VAR _end = MIN ( MAX ( 'Date'[Date] ), _lastDate )
+			VAR _start = EOMONTH ( _end, -12 ) + 1
+			RETURN
+			    IF (
+			        MIN ( 'Date'[Date] ) <= _lastDate && _start >= _firstDate,
+			        CALCULATE ( [Net Sales], DATESBETWEEN ( 'Date'[Date], _start, _end ) )
+			    )
+		formatString: \$#,##0;-\$#,##0;\$0
+		displayFolder: Time Intelligence
+		lineageTag: 8c7beb8b-fb88-487b-9e93-40ad71c021f2
+
+	/// Net sales in the period of the same number of days just before the selected period. Note: Best with a date-range filter. For whole months use Previous Month Sales. Assumes one unbroken range of dates.
+	measure 'Previous Period Sales' =
+			VAR _firstDate = [First Sales Date]
+			VAR _start = MAX ( MIN ( 'Date'[Date] ), _firstDate )
+			VAR _end = MIN ( MAX ( 'Date'[Date] ), [Last Sales Date] )
+			VAR _days = INT ( _end - _start ) + 1
+			RETURN
+			    IF (
+			        _days > 0 && _start - _days >= _firstDate,
+			        CALCULATE ( [Net Sales], DATESBETWEEN ( 'Date'[Date], _start - _days, _start - 1 ) )
+			    )
+		formatString: \$#,##0;-\$#,##0;\$0
+		displayFolder: Time Intelligence
+		lineageTag: 89cea733-8634-4dc5-8e5d-135e785c9a2e
+
+	/// Change in net sales from the previous month. Note: Seasonality is not removed. Single products sell too rarely for a reliable monthly rate.
+	measure 'Month-over-Month Growth %' =
+			VAR _previous = [Previous Month Sales]
+			RETURN
+			    DIVIDE ( [Net Sales] - _previous, _previous )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Growth Analysis
+		lineageTag: bcff450d-b496-4667-bb99-d943f22610f7
+
+	/// Change in net sales against the same dates one year earlier. Note: 2024 compares December only, and 2026 compares January to November. New launches raise growth.
+	measure 'Year-over-Year Growth %' =
+			VAR _previous = [Previous Year Comparable Sales]
+			RETURN
+			    DIVIDE ( [Current Comparable Sales] - _previous, _previous )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Growth Analysis;Executive KPIs
+		lineageTag: 472a082f-2bfc-4a30-a46a-6bc7788ea375
+
+	/// Change in net sales against the period of equal length just before. Note: Best with a date-range filter. Seasonality is not removed.
+	measure 'Previous Period Growth %' =
+			VAR _previous = [Previous Period Sales]
+			RETURN
+			    DIVIDE ( [Net Sales] - _previous, _previous )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Growth Analysis
+		lineageTag: 83c6b6a1-8cb5-4542-b696-a94eb6683c16
+
+	/// Share of eligible outlets that list the product. Note: Use Listing Rate % for wider views.
+	measure 'Numeric Distribution %' =
+			VAR _lastMonth = MAX ( 'distribution_cleaned'[reporting_month] )
+			VAR _isValid =
+			    HASONEVALUE ( 'product_master_cleaned'[product_id] )
+			        && HASONEVALUE ( 'Market'[Market Code] )
+			        && NOT ISFILTERED ( 'Channel' )
+			        && NOT ISFILTERED ( 'Store' )
+			RETURN
+			    IF (
+			        _isValid,
+			        DIVIDE (
+			            CALCULATE ( MAX ( 'distribution_cleaned'[numeric_distribution] ), 'distribution_cleaned'[reporting_month] = _lastMonth ),
+			            100
+			        )
+			    )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Distribution
+		lineageTag: 2031148d-d5ae-49b9-ae6f-8dcaeb124251
+
+	/// Share of eligible outlets that list the product, weighted by store size. Note: Uses one store size index for all categories.
+	measure 'Weighted Distribution %' =
+			VAR _lastMonth = MAX ( 'distribution_cleaned'[reporting_month] )
+			VAR _isValid =
+			    HASONEVALUE ( 'product_master_cleaned'[product_id] )
+			        && HASONEVALUE ( 'Market'[Market Code] )
+			        && NOT ISFILTERED ( 'Channel' )
+			        && NOT ISFILTERED ( 'Store' )
+			RETURN
+			    IF (
+			        _isValid,
+			        DIVIDE (
+			            CALCULATE ( MAX ( 'distribution_cleaned'[weighted_distribution] ), 'distribution_cleaned'[reporting_month] = _lastMonth ),
+			            100
+			        )
+			    )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Distribution
+		lineageTag: f37a4c0e-d27c-4956-9c16-a9610b113938
+
+	/// Number of different outlets eligible to sell at least one selected product. Note: Counts outlets in the sample. Most useful for one product.
+	measure 'Eligible Outlets' =
+			CALCULATE (
+			    DISTINCTCOUNT ( 'distribution_cleaned'[store_id] ),
+			    KEEPFILTERS ( 'distribution_cleaned'[store_eligible] = TRUE () )
+			)
+		formatString: #,##0
+		displayFolder: Distribution
+		lineageTag: ed2a1e48-9371-4a79-8e2e-077cd1b96157
+
+	/// Number of different outlets listing at least one selected product. Note: Counts outlets in the sample. Most useful for one product.
+	measure 'Listed Outlets' =
+			CALCULATE (
+			    DISTINCTCOUNT ( 'distribution_cleaned'[store_id] ),
+			    KEEPFILTERS ( 'distribution_cleaned'[product_listed] = TRUE () )
+			)
+		formatString: #,##0
+		displayFolder: Distribution
+		lineageTag: 1f8041f0-c4e2-4a81-b759-f64324dfc475
+
+	/// Monthly store-product checks where the outlet is eligible to sell the product. Note: Counts monthly store-product checks, not different outlets.
+	measure 'Eligible Observations' =
+			CALCULATE (
+			    COUNTROWS ( 'distribution_cleaned' ),
+			    KEEPFILTERS ( 'distribution_cleaned'[store_eligible] = TRUE () )
+			)
+		formatString: #,##0
+		displayFolder: Distribution
+		lineageTag: 1add4154-c22f-416f-92ff-baa98b522aa6
+
+	/// Monthly store-product checks where the product is listed. Note: Counts monthly store-product checks, not different outlets.
+	measure 'Listed Observations' =
+			CALCULATE (
+			    COUNTROWS ( 'distribution_cleaned' ),
+			    KEEPFILTERS ( 'distribution_cleaned'[product_listed] = TRUE () )
+			)
+		formatString: #,##0
+		displayFolder: Distribution
+		lineageTag: 38e9ebc7-0e0d-41d3-aba2-5df06e70391d
+
+	/// Share of eligible store-product checks where the product is listed. Note: Based on the sample, so it will not exactly match Numeric Distribution %. Shows 0% when products were checked but none were listed, and blank when there were no checks.
+	measure 'Listing Rate %' =
+			VAR _eligible = [Eligible Observations]
+			RETURN
+			    IF ( NOT ISBLANK ( _eligible ), DIVIDE ( [Listed Observations] + 0, _eligible ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Distribution;Executive KPIs
+		lineageTag: 1f59e00c-26b6-4581-b942-af06a3ae8d79
+
+	/// Number of checks where an eligible outlet does not list the product. Note: Counts monthly store-product checks, not different outlets.
+	measure 'Distribution Gap' =
+			CALCULATE (
+			    COUNTROWS ( 'distribution_cleaned' ),
+			    KEEPFILTERS ( 'distribution_cleaned'[store_eligible] = TRUE () ),
+			    KEEPFILTERS ( 'distribution_cleaned'[product_listed] = FALSE () )
+			)
+		formatString: #,##0
+		displayFolder: Distribution
+		lineageTag: 8344f13a-85b7-4efd-99a3-2802ba9d82e9
+
+	/// Share of eligible store-product checks without a listing. Note: Equals 100% less Listing Rate %.
+	measure 'Distribution Gap %' = DIVIDE ( [Distribution Gap], [Eligible Observations] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Distribution
+		lineageTag: ccbd224f-6df1-40be-919b-7e35f8ea6ecc
+
+	/// Checks where a listed product is not available. Note: Counts monthly store-product checks, not different outlets.
+	measure 'Out-of-Stock Observations' =
+			CALCULATE (
+			    COUNTROWS ( 'distribution_cleaned' ),
+			    KEEPFILTERS ( 'distribution_cleaned'[product_listed] = TRUE () ),
+			    KEEPFILTERS ( 'distribution_cleaned'[product_available] = FALSE () )
+			)
+		formatString: #,##0
+		displayFolder: Availability
+		lineageTag: 30277d0e-ac89-4f84-97b2-883cde90eb44
+
+	/// Checks where the product is listed and in stock. Note: Counts monthly store-product checks, not different outlets.
+	measure 'Available Observations' =
+			CALCULATE (
+			    COUNTROWS ( 'distribution_cleaned' ),
+			    KEEPFILTERS ( 'distribution_cleaned'[product_available] = TRUE () )
+			)
+		formatString: #,##0
+		displayFolder: Availability
+		lineageTag: 182ea981-d692-4b03-93fe-a8b80f7fc7bf
+
+	/// Share of eligible checks where a listed product is out of stock. The approved main definition. Note: Falls when listings are poor. Read with Out-of-Stock Rate (Listed Only) %.
+	measure 'Out-of-Stock Rate %' = DIVIDE ( [Out-of-Stock Observations], [Eligible Observations] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Availability;Executive KPIs
+		lineageTag: 3d2803ee-d7c8-4fd1-86a1-af09c2d865c8
+
+	/// Share of listed checks where the product is out of stock. Note: Show beside the main rate. Shows 0% when no stock-outs were found, and blank when no product was listed.
+	measure 'Out-of-Stock Rate (Listed Only) %' =
+			VAR _listed = [Listed Observations]
+			RETURN
+			    IF ( NOT ISBLANK ( _listed ), DIVIDE ( [Out-of-Stock Observations] + 0, _listed ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Availability
+		lineageTag: e25545e9-d1aa-44a9-9c2f-6418a7402d5d
+
+	/// Share of listed checks where the product is in stock. Note: Equals 100% less the listed-only stock-out rate. Uses listed checks, because a product cannot be stocked where it is not listed.
+	measure 'Product Availability Rate %' = DIVIDE ( [Available Observations], [Listed Observations] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Availability
+		lineageTag: 97a8e877-62f3-4ce0-a6a7-3892ca2dea0b
+
+	/// Estimated market sales of the selected brands, in US dollars. Note: Estimated panel data for supermarkets and hypermarkets only. Do not compare with Net Sales.
+	measure 'Panel Sales' =
+			IF (
+			    NOT ISFILTERED ( 'Store' ) && NOT ISFILTERED ( 'product_master_cleaned' ),
+			    SUM ( 'market_competitor_cleaned'[estimated_sales_value] )
+			)
+		formatString: \$#,##0;-\$#,##0;\$0
+		displayFolder: Competitive Intelligence
+		lineageTag: 1fdc4e08-c6f5-4182-a2cc-668dda300af6
+
+	/// Estimated market units of the selected brands. Note: Estimated panel data for supermarkets and hypermarkets only. Do not compare with Net Sales.
+	measure 'Panel Units' =
+			IF (
+			    NOT ISFILTERED ( 'Store' ) && NOT ISFILTERED ( 'product_master_cleaned' ),
+			    SUM ( 'market_competitor_cleaned'[estimated_sales_volume] )
+			)
+		formatString: #,##0
+		isHidden
+		displayFolder: Competitive Intelligence
+		lineageTag: 8803b33d-324e-4f71-be78-a396427ebf30
+
+	/// Estimated sales of all six brands in each selected market, channel, category and month. Note: Estimated panel data for supermarkets and hypermarkets only. Do not compare with Net Sales.
+	measure 'Total Market Sales' = CALCULATE ( [Panel Sales], REMOVEFILTERS ( 'Brand' ) )
+		formatString: \$#,##0;-\$#,##0;\$0
+		displayFolder: Competitive Intelligence
+		lineageTag: da297271-ce4e-4d48-82da-b10d9d3d4feb
+
+	/// Estimated market sales of own brands. Note: Estimated panel data for supermarkets and hypermarkets only. Do not compare with Net Sales.
+	measure 'Own Brand Sales' = CALCULATE ( [Panel Sales], KEEPFILTERS ( 'Brand'[brand_type] = "Nestlé" ) )
+		formatString: \$#,##0;-\$#,##0;\$0
+		displayFolder: Competitive Intelligence
+		lineageTag: 05f10194-d4a6-4d27-905f-51b244e7eae8
+
+	/// Estimated market sales of competitor brands. Note: Estimated panel data for supermarkets and hypermarkets only. Do not compare with Net Sales.
+	measure 'Competitor Sales' = CALCULATE ( [Panel Sales], KEEPFILTERS ( 'Brand'[brand_type] = "Competitor" ) )
+		formatString: \$#,##0;-\$#,##0;\$0
+		displayFolder: Competitive Intelligence
+		lineageTag: 5491691c-13db-4674-8210-38dcb776b52a
+
+	/// Own brands' share of the total market in the same market, channel, category and month. Note: State the category, channel and period. Estimated panel data for supermarkets and hypermarkets only. Do not compare with Net Sales.
+	measure 'Market Share %' = DIVIDE ( [Own Brand Sales], [Total Market Sales] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Competitive Intelligence;Executive KPIs
+		lineageTag: 67ed7892-3b1c-46b3-b763-5d1c388da99a
+
+	/// Share of the total market held by any selected brand, own or competitor. Note: Shows 100% when no brand is selected. Estimated panel data for supermarkets and hypermarkets only. Do not compare with Net Sales.
+	measure 'Brand Share %' = DIVIDE ( [Panel Sales], [Total Market Sales] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Competitive Intelligence
+		lineageTag: ab11610c-2f66-45f4-add1-a3bc8d2488bd
+
+	/// Own average price compared with competitors in the same category. 100 means equal prices. Note: Units are not adjusted for pack size, so treat small differences with care.
+	measure 'Relative Price Index' =
+			VAR _ownPrice = DIVIDE ( [Own Brand Sales], CALCULATE ( [Panel Units], KEEPFILTERS ( 'Brand'[brand_type] = "Nestlé" ) ) )
+			VAR _competitorPrice =
+			    CALCULATE (
+			        DIVIDE ( [Panel Sales], [Panel Units] ),
+			        REMOVEFILTERS ( 'Brand' ),
+			        'Brand'[brand_type] = "Competitor"
+			    )
+			RETURN
+			    IF (
+			        HASONEVALUE ( 'Category'[category_id] ),
+			        DIVIDE ( _ownPrice, _competitorPrice ) * 100
+			    )
+		formatString: 0.0
+		displayFolder: Competitive Intelligence
+		lineageTag: eb374bd8-be0f-46ef-b6fb-96b24fcb0bfd
+
+	/// Average share of outlets reached by competitor brands. Note: An average of stored percentages, because outlet counts are not in the panel.
+	measure 'Competitor Distribution %' =
+			IF (
+			    NOT ISFILTERED ( 'Store' ) && NOT ISFILTERED ( 'product_master_cleaned' ),
+			    DIVIDE (
+			        CALCULATE (
+			            AVERAGE ( 'market_competitor_cleaned'[distribution_reach] ),
+			            KEEPFILTERS ( 'Brand'[brand_type] = "Competitor" )
+			        ),
+			        100
+			    )
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Competitive Intelligence
+		lineageTag: 07c8b08d-ad1c-4d33-9f48-d7a274cf509d
+
+	/// Promotion rate of the selected brands, weighted by their sales. Note: Includes own and competitor brands unless Brand is filtered. Estimated panel data for supermarkets and hypermarkets only. Do not compare with Net Sales.
+	measure 'Promotional Intensity %' =
+			DIVIDE (
+			    SUMX (
+			        'market_competitor_cleaned',
+			        'market_competitor_cleaned'[competitor_promotion_rate] * 'market_competitor_cleaned'[estimated_sales_value]
+			    ),
+			    [Panel Sales] * 100
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Competitive Intelligence
+		lineageTag: 537fbc68-4505-452a-a35e-0e2694c0b4db
+
+	/// Number of survey responses. Note: Always show beside shopper scores. Samples are small: use quarters or longer.
+	measure 'Total Survey Responses' =
+			IF (
+			    NOT ISFILTERED ( 'product_master_cleaned' ),
+			    COUNTROWS ( 'shopper_insights_cleaned' )
+			)
+		formatString: #,##0
+		displayFolder: Shopper Insights
+		lineageTag: 53ce531c-c5b3-46d3-ba80-15f0189e5c4e
+
+	/// Average satisfaction with the surveyed brand, from 1 to 5. Note: Small samples: use quarters or longer and show Total Survey Responses.
+	measure 'Average Brand Satisfaction' = DIVIDE ( SUM ( 'shopper_insights_cleaned'[brand_satisfaction_score] ), [Total Survey Responses] )
+		formatString: 0.00
+		displayFolder: Shopper Insights;Executive KPIs
+		lineageTag: ed213fd9-e84a-4282-97dd-716fb1de9167
+
+	/// Average price sensitivity, from 1 to 5. Higher means more sensitive. Note: Small samples: use quarters or longer and show Total Survey Responses.
+	measure 'Average Price Sensitivity' = DIVIDE ( SUM ( 'shopper_insights_cleaned'[price_sensitivity_score] ), [Total Survey Responses] )
+		formatString: 0.00
+		displayFolder: Shopper Insights
+		lineageTag: cf81cc13-86b1-4071-a73a-292f33b36144
+
+	/// Average intention to buy, from 1 to 5. Note: Small samples: use quarters or longer and show Total Survey Responses.
+	measure 'Average Purchase Intent' = DIVIDE ( SUM ( 'shopper_insights_cleaned'[purchase_intent_score] ), [Total Survey Responses] )
+		formatString: 0.00
+		displayFolder: Shopper Insights
+		lineageTag: 74eeb97c-c072-455d-a1e2-fafd928f0c49
+
+	/// Share of shoppers who prefer the selected brand. Note: Compare brands within one category. Shows 100% when no brand is selected.
+	measure 'Brand Preference %' =
+			DIVIDE (
+			    CALCULATE (
+			        [Total Survey Responses],
+			        USERELATIONSHIP ( 'shopper_insights_cleaned'[preferred_brand], 'Brand'[brand_id] )
+			    ),
+			    CALCULATE ( [Total Survey Responses], REMOVEFILTERS ( 'Brand' ) )
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Shopper Insights
+		lineageTag: 93c3b6c2-ed05-4c07-9e32-aed6166c1f75
+
+	/// Share of shoppers who report switching to a competitor. Note: Stated behaviour, not purchases. Small samples: use quarters or longer and show Total Survey Responses.
+	measure 'Switching Rate %' =
+			DIVIDE (
+			    CALCULATE ( [Total Survey Responses], KEEPFILTERS ( 'shopper_insights_cleaned'[competitor_switching] = TRUE () ) ),
+			    [Total Survey Responses]
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Shopper Insights
+		lineageTag: c5cf552e-8f1a-460e-afaa-925454e42a74
+
+	/// Share of shoppers who say promotions influence their purchase. Note: Stated influence, not measured sales. Small samples: use quarters or longer and show Total Survey Responses.
+	measure 'Promotion Response %' =
+			DIVIDE (
+			    CALCULATE ( [Total Survey Responses], KEEPFILTERS ( 'shopper_insights_cleaned'[promotion_influence] = TRUE () ) ),
+			    [Total Survey Responses]
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Shopper Insights
+		lineageTag: 93578521-b7b9-4287-a6e9-d3e15ab889c0
+
+	/// Number of audits of own products. Note: Own products only. One audit covers one placement, not the whole shelf.
+	measure 'Shelf Audits' = CALCULATE ( COUNTROWS ( 'shelf_audits_cleaned' ), KEEPFILTERS ( 'shelf_audits_cleaned'[brand_type] = "Nestlé" ) )
+		formatString: #,##0
+		displayFolder: Retail Execution
+		lineageTag: 7c793411-f460-4f24-90b3-cd57ba66cd33
+
+	/// Average layout score from 0 to 100, for own products on the shelf. Note: Not a compliance rate, because no pass mark has been agreed. Own products only. One audit covers one placement, not the whole shelf.
+	measure 'Average Planogram Score' =
+			CALCULATE (
+			    AVERAGE ( 'shelf_audits_cleaned'[planogram_compliance] ),
+			    KEEPFILTERS ( 'shelf_audits_cleaned'[brand_type] = "Nestlé" ),
+			    KEEPFILTERS ( 'shelf_audits_cleaned'[product_on_shelf] = TRUE () )
+			)
+		formatString: 0.00
+		displayFolder: Retail Execution;Executive KPIs
+		lineageTag: 18d18157-5ea1-436f-9946-33f391d2ede6
+
+	/// Average share of category facings held by the audited own product. Note: Brands do not add up to 100%. Own products only. One audit covers one placement, not the whole shelf.
+	measure 'Shelf Share %' =
+			DIVIDE (
+			    CALCULATE ( AVERAGE ( 'shelf_audits_cleaned'[shelf_share_percentage] ), KEEPFILTERS ( 'shelf_audits_cleaned'[brand_type] = "Nestlé" ) ),
+			    100
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Retail Execution
+		lineageTag: 735dd50c-bee1-4177-9f35-90ff6bcb1803
+
+	/// Average number of visible units on the shelf front for an audited own product. Note: Own products only. One audit covers one placement, not the whole shelf.
+	measure 'Average Facings' = CALCULATE ( AVERAGE ( 'shelf_audits_cleaned'[facings] ), KEEPFILTERS ( 'shelf_audits_cleaned'[brand_type] = "Nestlé" ) )
+		formatString: 0.00
+		displayFolder: Retail Execution
+		lineageTag: bf4de232-abb6-4de5-9101-b3f814ed9eff
+
+	/// Average share of category facings held by an audited competitor brand. Note: Brands do not add up to 100%.
+	measure 'Competitor Shelf Share %' =
+			IF (
+			    NOT ISFILTERED ( 'product_master_cleaned' ),
+			    DIVIDE (
+			        CALCULATE (
+			            AVERAGE ( 'shelf_audits_cleaned'[shelf_share_percentage] ),
+			            KEEPFILTERS ( 'shelf_audits_cleaned'[brand_type] = "Competitor" ),
+			            USERELATIONSHIP ( 'shelf_audits_cleaned'[brand_id], 'Brand'[brand_id] ),
+			            USERELATIONSHIP ( 'shelf_audits_cleaned'[category_id], 'Category'[category_id] )
+			        ),
+			        100
+			    )
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Retail Execution
+		lineageTag: 12358559-ed21-4589-b803-aab7778daaad
+
+	/// Average facings for an audited competitor brand. Note: One audit covers one placement.
+	measure 'Competitor Average Facings' =
+			IF (
+			    NOT ISFILTERED ( 'product_master_cleaned' ),
+			    CALCULATE (
+			        AVERAGE ( 'shelf_audits_cleaned'[facings] ),
+			        KEEPFILTERS ( 'shelf_audits_cleaned'[brand_type] = "Competitor" ),
+			        USERELATIONSHIP ( 'shelf_audits_cleaned'[brand_id], 'Brand'[brand_id] ),
+			        USERELATIONSHIP ( 'shelf_audits_cleaned'[category_id], 'Category'[category_id] )
+			    )
+			)
+		formatString: 0.00
+		displayFolder: Retail Execution
+		lineageTag: 0dfbf053-021b-439e-a4a8-1af2115391d1
+
+	/// Share of own-product audits with a price tag. Note: Own products only. One audit covers one placement, not the whole shelf.
+	measure 'Price Tag Compliance %' =
+			DIVIDE (
+			    CALCULATE ( [Shelf Audits], KEEPFILTERS ( 'shelf_audits_cleaned'[price_tag_present] = TRUE () ) ),
+			    [Shelf Audits]
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Retail Execution
+		lineageTag: 7bca3c7b-334a-4245-9e5b-b62653b5409c
+
+	/// Share of own-product audits with a promotional display. Note: Shows presence, not compliance, because the data does not say where a display was required. Own products only. One audit covers one placement, not the whole shelf.
+	measure 'Display Presence %' =
+			DIVIDE (
+			    CALCULATE ( [Shelf Audits], KEEPFILTERS ( 'shelf_audits_cleaned'[promotional_display] = TRUE () ) ),
+			    [Shelf Audits]
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Retail Execution
+		lineageTag: b1159cd1-1b52-437a-a01e-006ba0dc6892
+
+	/// Share of own-product audits where the product was on the shelf. Note: A separate source from Product Availability Rate %. Do not combine them.
+	measure 'Retail Availability %' =
+			DIVIDE (
+			    CALCULATE ( [Shelf Audits], KEEPFILTERS ( 'shelf_audits_cleaned'[product_on_shelf] = TRUE () ) ),
+			    [Shelf Audits]
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Retail Execution
+		lineageTag: dff30715-377b-495c-a1c9-100b5036721c
+
+	/// Estimated units that would have sold without the promotion. Note: The baseline is modelled, with no control group. Results are estimates, not proof of cause.
+	measure 'Baseline Units' = SUM ( 'promotions_cleaned2'[baseline_units] )
+		formatString: #,##0
+		displayFolder: Promotional Effectiveness
+		lineageTag: e95f0038-1618-432c-86d1-3a6b6a46c93d
+
+	/// Units sold on promotion.
+	measure 'Promotional Units' = SUM ( 'promotions_cleaned2'[promotional_units] )
+		formatString: #,##0
+		displayFolder: Promotional Effectiveness
+		lineageTag: 9fdb2f9d-56dc-4630-9ef4-b68a7cc83f79
+
+	/// Promotional units less baseline units. Note: The baseline is modelled, with no control group. Results are estimates, not proof of cause.
+	measure 'Incremental Units' = SUM ( 'promotions_cleaned2'[incremental_units] )
+		formatString: #,##0
+		displayFolder: Promotional Effectiveness
+		lineageTag: 80c83724-0285-4e94-a244-bd1e29afe704
+
+	/// Net sales made on promotion, in US dollars. Not the same as incremental sales. Note: Includes sales that would have happened anyway.
+	measure 'Promotional Sales' = SUM ( 'promotions_cleaned2'[promotional_sales] )
+		formatString: \$#,##0;-\$#,##0;\$0
+		displayFolder: Promotional Effectiveness
+		lineageTag: eaa281e1-9d61-4f42-b486-3b2ecdd73d20
+
+	/// Estimated sales without the promotion, at the regular price. Note: The baseline is modelled, with no control group. Results are estimates, not proof of cause.
+	measure 'Baseline Sales' =
+			SUMX (
+			    'promotions_cleaned2',
+			    'promotions_cleaned2'[baseline_units] * 'promotions_cleaned2'[regular_price_usd]
+			)
+		formatString: \$#,##0;-\$#,##0;\$0
+		displayFolder: Promotional Effectiveness
+		lineageTag: a7147f54-2e65-4315-9940-a3be9d9a3071
+
+	/// Extra net sales compared with the estimated baseline. Note: The baseline is modelled, with no control group. Results are estimates, not proof of cause.
+	measure 'Incremental Sales' = [Promotional Sales] - [Baseline Sales]
+		formatString: \$#,##0;-\$#,##0;\$0
+		displayFolder: Promotional Effectiveness
+		lineageTag: 14a2ea2e-e3eb-4063-9343-d00f1d6fe737
+
+	/// Extra gross profit compared with the estimated baseline, before promotion cost. Note: The baseline is modelled, with no control group. Results are estimates, not proof of cause.
+	measure 'Incremental Gross Profit' = SUM ( 'promotions_cleaned2'[incremental_gross_profit_usd] )
+		formatString: \$#,##0;-\$#,##0;\$0
+		displayFolder: Promotional Effectiveness
+		lineageTag: 5624d367-d4ec-4cc9-b2d7-7b6f96d8c08d
+
+	/// Cost of the promotions, in US dollars. Note: Many costs are very small: half are $8.61 or less.
+	measure 'Promotional Cost' = SUM ( 'promotions_cleaned2'[promotion_cost] )
+		formatString: \$#,##0;-\$#,##0;\$0
+		displayFolder: Promotional Effectiveness
+		lineageTag: bd17a1f8-c634-430f-a3ab-796e1a7fa064
+
+	/// Estimated profit returned for each dollar of promotion cost. Note: Extreme for single promotions, because costs are very small. The baseline is modelled, with no control group. Results are estimates, not proof of cause.
+	measure 'Promotional ROI %' = DIVIDE ( [Incremental Gross Profit] - [Promotional Cost], [Promotional Cost] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Promotional Effectiveness;Executive KPIs
+		lineageTag: 8a203724-b826-41df-8508-2c202bdd98d9
+
+	/// Average discount on promoted sales, weighted by value. Note: Covers promotions only. Use Sales Discount % for all sales.
+	measure 'Discount Rate %' =
+			VAR _regularValue =
+			    SUMX (
+			        'promotions_cleaned2',
+			        'promotions_cleaned2'[promotional_units] * 'promotions_cleaned2'[regular_price_usd]
+			    )
+			RETURN
+			    DIVIDE ( _regularValue - [Promotional Sales], _regularValue )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Promotional Effectiveness
+		lineageTag: 9d9882f0-ea0a-4946-ba73-a6e34bc531ab
+
+	/// Number of product launches. One product in two markets counts as two.
+	measure Launches =
+			IF (
+			    NOT ISFILTERED ( 'Channel' ) && NOT ISFILTERED ( 'Store' ),
+			    COUNTROWS ( 'product_launches_cleaned2' )
+			)
+		formatString: #,##0
+		displayFolder: Product Launches
+		lineageTag: 36292a52-a171-4d8f-85d7-cebd85b09224
+
+	/// Launches with a full 90 days of sales data. Note: 151 of 210 launches. 37 are too old and 22 too recent.
+	measure 'Launches Evaluated at 90 Days' =
+			IF (
+			    NOT ISFILTERED ( 'Channel' ) && NOT ISFILTERED ( 'Store' ),
+			    COUNT ( 'product_launches_cleaned2'[first_90_day_sales] )
+			)
+		formatString: #,##0
+		displayFolder: Product Launches
+		lineageTag: fb87bdfd-3018-4e76-9e22-f3b4b710c53b
+
+	/// Number of outlets planned for the launches.
+	measure 'Planned Distribution' =
+			IF (
+			    NOT ISFILTERED ( 'Channel' ) && NOT ISFILTERED ( 'Store' ),
+			    SUM ( 'product_launches_cleaned2'[planned_distribution] )
+			)
+		formatString: #,##0
+		displayFolder: Product Launches
+		lineageTag: 15c72278-6035-4cf0-9226-e49117b19165
+
+	/// Number of outlets stocking the launches by day 90. Note: Blank for 22 launches less than 90 days old.
+	measure 'Actual Distribution' =
+			IF (
+			    NOT ISFILTERED ( 'Channel' ) && NOT ISFILTERED ( 'Store' ),
+			    SUM ( 'product_launches_cleaned2'[actual_distribution] )
+			)
+		formatString: #,##0
+		displayFolder: Product Launches
+		lineageTag: 48673ec3-6735-4c02-8514-1ce80df19bfc
+
+	/// Outlets reached by day 90 as a share of plan. Note: Can exceed 100%. Covers 188 of 210 launches.
+	measure 'Distribution Achievement %' =
+			DIVIDE (
+			    [Actual Distribution],
+			    CALCULATE (
+			        [Planned Distribution],
+			        KEEPFILTERS ( NOT ISBLANK ( 'product_launches_cleaned2'[actual_distribution] ) )
+			    )
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Product Launches;Executive KPIs
+		lineageTag: 088a1ced-3c18-4892-a62c-2949a16c87b2
+
+	/// Net sales in the first 30 days after launch, in US dollars. Note: 168 launches have a result and 53 of them are zero. Read with 90-Day Sales.
+	measure '30-Day Sales' =
+			IF (
+			    NOT ISFILTERED ( 'Channel' ) && NOT ISFILTERED ( 'Store' ),
+			    SUM ( 'product_launches_cleaned2'[first_30_day_sales] )
+			)
+		formatString: \$#,##0;-\$#,##0;\$0
+		displayFolder: Product Launches
+		lineageTag: b6b0b7b0-3e3f-455e-9afe-5f7c7bd5033a
+
+	/// Net sales in the first 90 days after launch, in US dollars. This is the actual launch sales figure. Note: 151 launches have a result. The rest stay blank.
+	measure '90-Day Sales' =
+			IF (
+			    NOT ISFILTERED ( 'Channel' ) && NOT ISFILTERED ( 'Store' ),
+			    SUM ( 'product_launches_cleaned2'[first_90_day_sales] )
+			)
+		formatString: \$#,##0;-\$#,##0;\$0
+		displayFolder: Product Launches
+		lineageTag: 7ca44e8e-7cd4-4d8d-b51c-283a07979d7d
+
+	/// Average 90-day sales of evaluated launches.
+	measure 'Average 90-Day Sales per Launch' = DIVIDE ( [90-Day Sales], [Launches Evaluated at 90 Days] )
+		formatString: \$#,##0;-\$#,##0;\$0
+		displayFolder: Product Launches
+		lineageTag: c34fadf0-5878-4757-87d8-adac1ca18be1
+
+	/// Whether one launch reached its planned number of outlets by day 90. Note: Judges distribution only, because the sales target is unreliable.
+	measure 'Launch Performance Status' =
+			VAR _achievement = [Distribution Achievement %]
+			RETURN
+			    IF (
+			        [Launches] = 1,
+			        SWITCH (
+			            TRUE (),
+			            ISBLANK ( _achievement ), "Too recent to judge",
+			            _achievement >= 1, "At or above plan",
+			            "Below plan"
+			        )
+			    )
+		displayFolder: Product Launches
+		lineageTag: a0e4cf5c-b5a8-4b9d-aaec-f590e8a7b8a3
+
+	/// UNRELIABLE. Stored 90-day sales target.
+	measure 'Launch Target (Unreliable)' =
+			IF (
+			    NOT ISFILTERED ( 'Channel' ) && NOT ISFILTERED ( 'Store' ),
+			    SUM ( 'product_launches_cleaned2'[first_90_day_sales_target] )
+			)
+		formatString: \$#,##0;-\$#,##0;\$0
+		isHidden
+		displayFolder: Product Launches
+		lineageTag: fa5d8675-412c-480e-be4a-1d658629bd46
+
+	/// UNRELIABLE. 90-day sales as a share of the stored target.
+	measure 'Launch Target Achievement % (Unreliable)' =
+			DIVIDE (
+			    [90-Day Sales],
+			    CALCULATE (
+			        [Launch Target (Unreliable)],
+			        KEEPFILTERS ( NOT ISBLANK ( 'product_launches_cleaned2'[first_90_day_sales] ) )
+			    )
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		isHidden
+		displayFolder: Product Launches
+		lineageTag: a8b3f59e-40f0-4be9-8cea-03262ee291f9
+
+	/// Change in gross profit against the same dates one year earlier. Note: Dates before December 2024 have no earlier year, so they are left out of both sides.
+	measure 'Gross Profit YoY Growth %' =
+			VAR _firstComparable = EDATE ( [First Sales Date], 12 )
+			VAR _lastDate = [Last Sales Date]
+			VAR _dates = CALCULATETABLE ( VALUES ( 'Date'[Date] ), KEEPFILTERS ( 'Date'[Date] >= _firstComparable && 'Date'[Date] <= _lastDate ) )
+			VAR _c = CALCULATE ( [Gross Profit], _dates )
+			VAR _p = CALCULATE ( [Gross Profit], SAMEPERIODLASTYEAR ( _dates ) )
+			RETURN
+			    IF ( NOT ISBLANK ( _c ) && NOT ISBLANK ( _p ), DIVIDE ( _c - _p, _p ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Growth Analysis
+		lineageTag: 6d49c8d4-7002-41f8-8920-67ae2b869772
+
+	/// Change in gross margin against the same dates one year earlier, in percentage points. Note: Dates before December 2024 have no earlier year, so they are left out of both sides.
+	measure 'Gross Margin Change (pts)' =
+			VAR _firstComparable = EDATE ( [First Sales Date], 12 )
+			VAR _lastDate = [Last Sales Date]
+			VAR _dates = CALCULATETABLE ( VALUES ( 'Date'[Date] ), KEEPFILTERS ( 'Date'[Date] >= _firstComparable && 'Date'[Date] <= _lastDate ) )
+			VAR _c = CALCULATE ( [Gross Profit Margin %], _dates )
+			VAR _p = CALCULATE ( [Gross Profit Margin %], SAMEPERIODLASTYEAR ( _dates ) )
+			RETURN
+			    IF ( NOT ISBLANK ( _c ) && NOT ISBLANK ( _p ), ( _c - _p ) * 100 )
+		formatString: +0.0" pts";-0.0" pts";0.0" pts"
+		displayFolder: Growth Analysis
+		lineageTag: 1824d15f-011a-476d-b62f-7fe09863ea66
+
+	/// Change in units sold against the same dates one year earlier. Note: Dates before December 2024 have no earlier year, so they are left out of both sides.
+	measure 'Units YoY Growth %' =
+			VAR _firstComparable = EDATE ( [First Sales Date], 12 )
+			VAR _lastDate = [Last Sales Date]
+			VAR _dates = CALCULATETABLE ( VALUES ( 'Date'[Date] ), KEEPFILTERS ( 'Date'[Date] >= _firstComparable && 'Date'[Date] <= _lastDate ) )
+			VAR _c = CALCULATE ( [Total Units], _dates )
+			VAR _p = CALCULATE ( [Total Units], SAMEPERIODLASTYEAR ( _dates ) )
+			RETURN
+			    IF ( NOT ISBLANK ( _c ) && NOT ISBLANK ( _p ), DIVIDE ( _c - _p, _p ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Growth Analysis
+		lineageTag: 78546463-24a9-4265-aeb5-8aad3e4aea4f
+
+	/// Change in average selling price against the same dates one year earlier. Note: Includes product mix, not only price. Dates before December 2024 have no earlier year, so they are left out of both sides.
+	measure 'Average Selling Price YoY %' =
+			VAR _firstComparable = EDATE ( [First Sales Date], 12 )
+			VAR _lastDate = [Last Sales Date]
+			VAR _dates = CALCULATETABLE ( VALUES ( 'Date'[Date] ), KEEPFILTERS ( 'Date'[Date] >= _firstComparable && 'Date'[Date] <= _lastDate ) )
+			VAR _c = CALCULATE ( [Average Selling Price], _dates )
+			VAR _p = CALCULATE ( [Average Selling Price], SAMEPERIODLASTYEAR ( _dates ) )
+			RETURN
+			    IF ( NOT ISBLANK ( _c ) && NOT ISBLANK ( _p ), DIVIDE ( _c - _p, _p ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Growth Analysis
+		lineageTag: 2f507485-c427-40c5-bf4a-12345cee3237
+
+	/// Change in listing rate against the same dates one year earlier, in percentage points. Note: Dates before December 2024 have no earlier year, so they are left out of both sides.
+	measure 'Listing Rate Change (pts)' =
+			VAR _firstComparable = EDATE ( [First Sales Date], 12 )
+			VAR _lastDate = [Last Sales Date]
+			VAR _dates = CALCULATETABLE ( VALUES ( 'Date'[Date] ), KEEPFILTERS ( 'Date'[Date] >= _firstComparable && 'Date'[Date] <= _lastDate ) )
+			VAR _c = CALCULATE ( [Listing Rate %], _dates )
+			VAR _p = CALCULATE ( [Listing Rate %], SAMEPERIODLASTYEAR ( _dates ) )
+			RETURN
+			    IF ( NOT ISBLANK ( _c ) && NOT ISBLANK ( _p ), ( _c - _p ) * 100 )
+		formatString: +0.0" pts";-0.0" pts";0.0" pts"
+		displayFolder: Distribution
+		lineageTag: 189b54a1-0a7f-4beb-afa7-71da8eeda9f3
+
+	/// Change in out-of-stock rate for listed products against the same dates one year earlier, in percentage points. Note: Dates before December 2024 have no earlier year, so they are left out of both sides.
+	measure 'Out-of-Stock Rate (Listed Only) Change (pts)' =
+			VAR _firstComparable = EDATE ( [First Sales Date], 12 )
+			VAR _lastDate = [Last Sales Date]
+			VAR _dates = CALCULATETABLE ( VALUES ( 'Date'[Date] ), KEEPFILTERS ( 'Date'[Date] >= _firstComparable && 'Date'[Date] <= _lastDate ) )
+			VAR _c = CALCULATE ( [Out-of-Stock Rate (Listed Only) %], _dates )
+			VAR _p = CALCULATE ( [Out-of-Stock Rate (Listed Only) %], SAMEPERIODLASTYEAR ( _dates ) )
+			RETURN
+			    IF ( NOT ISBLANK ( _c ) && NOT ISBLANK ( _p ), ( _c - _p ) * 100 )
+		formatString: +0.0" pts";-0.0" pts";0.0" pts"
+		displayFolder: Availability
+		lineageTag: 30693de7-9a70-4fc7-b69a-0f9345e80425
+
+	/// Change in brand share against the same dates one year earlier, in percentage points. Note: Dates before December 2024 have no earlier year, so they are left out of both sides.
+	measure 'Brand Share Change (pts)' =
+			VAR _firstComparable = EDATE ( [First Sales Date], 12 )
+			VAR _lastDate = [Last Sales Date]
+			VAR _dates = CALCULATETABLE ( VALUES ( 'Date'[Date] ), KEEPFILTERS ( 'Date'[Date] >= _firstComparable && 'Date'[Date] <= _lastDate ) )
+			VAR _c = CALCULATE ( [Brand Share %], _dates )
+			VAR _p = CALCULATE ( [Brand Share %], SAMEPERIODLASTYEAR ( _dates ) )
+			RETURN
+			    IF ( NOT ISBLANK ( _c ) && NOT ISBLANK ( _p ), ( _c - _p ) * 100 )
+		formatString: +0.0" pts";-0.0" pts";0.0" pts"
+		displayFolder: Competitive Intelligence
+		lineageTag: 915564c0-bf02-44f2-942a-c65a033a702f
+
+	/// Change in market share against the same dates one year earlier, in percentage points. Note: Supermarkets and hypermarkets only. Dates before December 2024 have no earlier year, so they are left out of both sides.
+	measure 'Market Share Change (pts)' =
+			VAR _firstComparable = EDATE ( [First Sales Date], 12 )
+			VAR _lastDate = [Last Sales Date]
+			VAR _dates = CALCULATETABLE ( VALUES ( 'Date'[Date] ), KEEPFILTERS ( 'Date'[Date] >= _firstComparable && 'Date'[Date] <= _lastDate ) )
+			VAR _c = CALCULATE ( [Market Share %], _dates )
+			VAR _p = CALCULATE ( [Market Share %], SAMEPERIODLASTYEAR ( _dates ) )
+			RETURN
+			    IF ( NOT ISBLANK ( _c ) && NOT ISBLANK ( _p ), ( _c - _p ) * 100 )
+		formatString: +0.0" pts";-0.0" pts";0.0" pts"
+		displayFolder: Competitive Intelligence
+		lineageTag: 0becffb5-8a24-4274-b0a3-ff45ea7843f8
+
+	/// Listing rate for products with Active status only.
+	measure 'Listing Rate, Active Products %' = CALCULATE ( [Listing Rate %], KEEPFILTERS ( 'product_master_cleaned'[product_status] = "Active" ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Distribution
+		lineageTag: c1467a12-bb6c-4763-89ca-6503933f8a1e
+
+	/// Incremental gross profit less promotion cost, in US dollars. Note: An estimate from a modelled baseline, not proof of cause.
+	measure 'Net Promotional Profit' = [Incremental Gross Profit] - [Promotional Cost]
+		formatString: \$#,##0;-\$#,##0;\$0
+		displayFolder: Promotional Effectiveness
+		lineageTag: 239f2b04-d346-4384-8b1c-8c0991e96ff9
+
+	/// Text for the page header: the selected months and the active filters.
+	measure 'Selected Period' =
+			VAR _first = MAX ( MIN ( 'Date'[Date] ), [First Sales Date] )
+			VAR _last = MIN ( MAX ( 'Date'[Date] ), [Last Sales Date] )
+			VAR _period =
+			    IF (
+			        _first > _last,
+			        "No data in this period",
+			        FORMAT ( _first, "mmmm yyyy", "en-US" ) & " to " & FORMAT ( _last, "mmmm yyyy", "en-US" )
+			    )
+			VAR _country = COUNTROWS ( VALUES ( 'Market'[Market] ) )
+			VAR _channel = COUNTROWS ( VALUES ( 'Channel'[channel_name] ) )
+			VAR _category = COUNTROWS ( VALUES ( 'Category'[category_name] ) )
+			VAR _brand = COUNTROWS ( VALUES ( 'Brand'[brand_name] ) )
+			VAR _product = COUNTROWS ( VALUES ( 'product_master_cleaned'[product_name] ) )
+			VAR _store = COUNTROWS ( VALUES ( 'Store'[store_name] ) )
+			RETURN
+			    _period
+			        & IF ( ISFILTERED ( 'Market'[Market] ), "  |  Country: " & IF ( _country <= 2, CONCATENATEX ( VALUES ( 'Market'[Market] ), 'Market'[Market], ", ", 'Market'[Market] ), _country & " selected" ) )
+			        & IF ( ISFILTERED ( 'Channel'[channel_name] ), "  |  Channel: " & IF ( _channel <= 2, CONCATENATEX ( VALUES ( 'Channel'[channel_name] ), 'Channel'[channel_name], ", ", 'Channel'[channel_name] ), _channel & " selected" ) )
+			        & IF ( ISFILTERED ( 'Category'[category_name] ), "  |  Category: " & IF ( _category <= 2, CONCATENATEX ( VALUES ( 'Category'[category_name] ), 'Category'[category_name], ", ", 'Category'[category_name] ), _category & " selected" ) )
+			        & IF ( ISFILTERED ( 'Brand'[brand_name] ), "  |  Brand: " & IF ( _brand <= 2, CONCATENATEX ( VALUES ( 'Brand'[brand_name] ), 'Brand'[brand_name], ", ", 'Brand'[brand_name] ), _brand & " selected" ) )
+			        & IF ( ISFILTERED ( 'product_master_cleaned'[product_name] ), "  |  Product: " & IF ( _product = 1, SELECTEDVALUE ( 'product_master_cleaned'[product_name] ), _product & " selected" ) )
+			        & IF ( ISFILTERED ( 'Store'[store_name] ), "  |  Store: " & IF ( _store = 1, SELECTEDVALUE ( 'Store'[store_name] ), _store & " selected" ) )
+		displayFolder: Report Labels
+		lineageTag: 708f1192-0937-4cea-b0b4-fd093c116bd7
+
+	column Placeholder
+		dataType: string
+		isHidden
+		lineageTag: 9d282ebc-9de0-4198-bc7b-f477ce8a3de4
+		summarizeBy: none
+		sourceColumn: [Placeholder]
+
+	partition 'KPI Measures' = calculated
+		mode: import
+		source = ROW ( "Placeholder", "Measures only" )
+

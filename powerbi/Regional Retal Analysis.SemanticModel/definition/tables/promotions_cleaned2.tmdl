@@ -1,0 +1,245 @@
+table promotions_cleaned2
+	lineageTag: e9daa319-fca4-480a-8137-5b8dba903807
+
+	column promotion_id
+		dataType: string
+		lineageTag: d94ca84a-5905-440e-89ee-3615f60238dd
+		summarizeBy: none
+		sourceColumn: promotion_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column campaign_id
+		dataType: string
+		lineageTag: a90f971e-e547-410f-a363-280e80c1d9e1
+		summarizeBy: none
+		sourceColumn: campaign_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: string
+		isHidden
+		lineageTag: bc7ca6ed-6ee9-4666-93b5-2d530caa3bc2
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column country_id
+		dataType: string
+		isHidden
+		lineageTag: eb9fdb6f-2e86-43e5-941b-7652d2584a56
+		summarizeBy: none
+		sourceColumn: country_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_id
+		dataType: string
+		isHidden
+		lineageTag: 695ca61b-d4df-4dfb-9d25-76ea2e9062a0
+		summarizeBy: none
+		sourceColumn: store_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column channel_id
+		dataType: string
+		isHidden
+		lineageTag: 022ca3ee-b80f-4b38-b083-e692e839fd8a
+		summarizeBy: none
+		sourceColumn: channel_id
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Four names are shared by two campaigns each. Group by campaign_id.
+	column campaign_name
+		dataType: string
+		lineageTag: 005db74b-0868-4d2c-9823-0889de635de6
+		summarizeBy: none
+		sourceColumn: campaign_name
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Offer label. It does not match the discount depth, so compare discount_percentage instead of offer types.
+	column promotion_type
+		dataType: string
+		lineageTag: df24124f-0878-4839-9242-b0abbd866304
+		summarizeBy: none
+		sourceColumn: promotion_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column start_date
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: 82f54c83-f957-4883-9c35-8379b9e5a671
+		summarizeBy: none
+		sourceColumn: start_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column end_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8513aade-678a-4bdf-a7ca-858267f1888c
+		summarizeBy: none
+		sourceColumn: end_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column discount_percentage
+		dataType: double
+		lineageTag: 7fb9ee2e-0a73-4f72-a402-9f985b2e1830
+		summarizeBy: none
+		sourceColumn: discount_percentage
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column promotional_price
+		dataType: double
+		lineageTag: 59225e23-2b2d-4df0-b2be-6efc1282743a
+		summarizeBy: none
+		sourceColumn: promotional_price
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column baseline_units
+		dataType: int64
+		formatString: 0
+		lineageTag: 771fc754-cf19-4fe2-9e9c-cc3aa521876f
+		summarizeBy: sum
+		sourceColumn: baseline_units
+
+		annotation SummarizationSetBy = Automatic
+
+	column promotional_units
+		dataType: int64
+		formatString: 0
+		lineageTag: cc2d1dc4-aace-41e2-8b3a-e59ef8bd53f6
+		summarizeBy: sum
+		sourceColumn: promotional_units
+
+		annotation SummarizationSetBy = Automatic
+
+	column incremental_units
+		dataType: int64
+		formatString: 0
+		lineageTag: 358362b1-e582-4661-bff2-3dc00070bb9e
+		summarizeBy: sum
+		sourceColumn: incremental_units
+
+		annotation SummarizationSetBy = Automatic
+
+	column promotional_sales
+		dataType: double
+		lineageTag: ac0c1bde-2782-4c64-8d42-2f6fff0a03fb
+		summarizeBy: sum
+		sourceColumn: promotional_sales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column promotion_cost
+		dataType: double
+		lineageTag: e0ca0b9d-24ca-4a18-96f4-6ca257e12dd7
+		summarizeBy: sum
+		sourceColumn: promotion_cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Incremental gross profit less promotion cost, divided by promotion cost, in percent. Do not average for totals.
+	column promotional_roi
+		dataType: double
+		isHidden
+		lineageTag: 031264a0-4f1f-45ff-8f50-7b90f4372995
+		summarizeBy: none
+		sourceColumn: promotional_roi
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column promotion_duration_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 81e10577-41b0-4fa5-b2b4-9a825dcdce3e
+		summarizeBy: none
+		sourceColumn: promotion_duration_days
+
+		annotation SummarizationSetBy = User
+
+	column calculated_incremental_units
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 97258f6a-4ba0-4706-ab39-909d75d57ae0
+		summarizeBy: none
+		sourceColumn: calculated_incremental_units
+
+		annotation SummarizationSetBy = User
+
+	/// Status of the product key check.
+	column product_match_status
+		dataType: string
+		isHidden
+		lineageTag: 1ce8dd54-3fb5-4d33-ba43-00fe2d729fec
+		summarizeBy: none
+		sourceColumn: product_match_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_quality_status
+		dataType: string
+		isHidden
+		lineageTag: 47581f24-e0ba-40fe-b73d-916b3a2db245
+		summarizeBy: none
+		sourceColumn: data_quality_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column regular_price_usd
+		dataType: double
+		lineageTag: 942540f1-72f4-4883-a8ca-aa0e0b6505a1
+		summarizeBy: none
+		sourceColumn: regular_price_usd
+
+	/// Gross profit above the modelled baseline, in US dollars, before promotion cost.
+	column incremental_gross_profit_usd
+		dataType: double
+		lineageTag: 65d387d8-57b6-4fc5-bf94-4dab95703012
+		summarizeBy: sum
+		sourceColumn: incremental_gross_profit_usd
+
+	column baseline_method
+		dataType: string
+		isHidden
+		lineageTag: 9499e2a2-90ea-4edb-a4b8-0c4a46a4df17
+		summarizeBy: none
+		sourceColumn: baseline_method
+
+	partition promotions_cleaned2 = m
+		mode: import
+		source =
+				let
+				    Source = LoadConformedCsv("promotions")
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

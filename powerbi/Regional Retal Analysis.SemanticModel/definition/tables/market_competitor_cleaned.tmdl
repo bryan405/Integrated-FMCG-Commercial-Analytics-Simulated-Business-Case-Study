@@ -1,0 +1,184 @@
+table market_competitor_cleaned
+	lineageTag: e2576847-929a-4360-87ab-5315fbab15a3
+
+	column competitor_record_id
+		dataType: string
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: e6a37268-c994-4f7f-9342-c39cbb0c8a9e
+		summarizeBy: none
+		sourceColumn: competitor_record_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column reporting_month
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: bf37af08-e287-4f16-80fe-398173c29e83
+		summarizeBy: none
+		sourceColumn: reporting_month
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column country_id
+		dataType: string
+		isHidden
+		lineageTag: 29d09d04-180a-4415-9737-de4757b8929c
+		summarizeBy: none
+		sourceColumn: country_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column channel_id
+		dataType: string
+		isHidden
+		lineageTag: 2fb98cc4-8330-406e-a664-de687dde7404
+		summarizeBy: none
+		sourceColumn: channel_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_id
+		dataType: string
+		isHidden
+		lineageTag: 937b8095-605a-4913-bd11-fc05186811e2
+		summarizeBy: none
+		sourceColumn: category_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column brand_id
+		dataType: string
+		isHidden
+		lineageTag: 1c904c22-7916-406b-85e6-f020aa3e7354
+		summarizeBy: none
+		sourceColumn: brand_id
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Use Brand to filter by brand.
+	column brand_name
+		dataType: string
+		isHidden
+		lineageTag: 4eab2a32-a558-4606-b034-1ed7276185ff
+		summarizeBy: none
+		sourceColumn: brand_name
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Use Brand to filter by brand type.
+	column brand_type
+		dataType: string
+		isHidden
+		lineageTag: 477105bb-ab40-4415-a9f8-5b04ccd6286c
+		summarizeBy: none
+		sourceColumn: brand_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column estimated_sales_value
+		dataType: double
+		lineageTag: e489851b-69bc-4f9c-ad86-5556329ebffd
+		summarizeBy: sum
+		sourceColumn: estimated_sales_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column estimated_sales_volume
+		dataType: double
+		lineageTag: a7ba29dc-3bde-49b6-b0a7-0368390e8409
+		summarizeBy: sum
+		sourceColumn: estimated_sales_volume
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column market_share_value
+		dataType: double
+		lineageTag: ee941545-b2dd-46f1-8d48-57136e428546
+		summarizeBy: none
+		sourceColumn: market_share_value
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column market_share_volume
+		dataType: double
+		lineageTag: 1be4918d-8205-4a9f-a59c-f8590220ade9
+		summarizeBy: none
+		sourceColumn: market_share_volume
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column average_selling_price
+		dataType: double
+		lineageTag: afec52bc-c506-4ad2-8a69-1ca58949ba71
+		summarizeBy: none
+		sourceColumn: average_selling_price
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column distribution_reach
+		dataType: double
+		lineageTag: c100bf52-fa7f-4460-ae67-1de9287780e5
+		summarizeBy: none
+		sourceColumn: distribution_reach
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column competitor_promotion_rate
+		dataType: double
+		lineageTag: 542dba3b-7eeb-4c47-8d43-44330f1fb900
+		summarizeBy: none
+		sourceColumn: competitor_promotion_rate
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column market_source
+		dataType: string
+		lineageTag: de13cadf-9988-4562-8f0a-9984e057539d
+		summarizeBy: none
+		sourceColumn: market_source
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Category, then brand.
+	hierarchy 'Category Brand'
+		isHidden
+		lineageTag: dcd0cb70-94a4-46ae-a887-4dcca811a302
+
+		level Category
+			lineageTag: 197acd22-92cb-4c51-9ee4-a37db9e332ce
+			column: category_id
+
+		level Brand
+			lineageTag: b0a4141b-8a62-4eb2-8c2a-5f3106245c83
+			column: brand_name
+
+	partition market_competitor_cleaned = m
+		mode: import
+		source =
+				let
+				    Source = LoadConformedCsv("market_competitor")
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

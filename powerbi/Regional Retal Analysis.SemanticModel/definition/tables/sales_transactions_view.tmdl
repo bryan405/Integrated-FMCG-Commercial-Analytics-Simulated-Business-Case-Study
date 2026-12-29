@@ -1,0 +1,189 @@
+table sales_transactions_view
+	lineageTag: 61dfeef6-a131-4207-9742-e5a83cbb8beb
+
+	column transaction_id
+		dataType: string
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: 31374d39-8878-4322-b4b0-45ec238735a1
+		summarizeBy: none
+		sourceColumn: transaction_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column transaction_date
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: 6c7423a5-731d-4c43-8edc-520e59a9e7a5
+		summarizeBy: none
+		sourceColumn: transaction_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column country_id
+		dataType: string
+		isHidden
+		lineageTag: 07329d90-2e13-4612-abea-ef0cd3437c4e
+		summarizeBy: none
+		sourceColumn: country_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_id
+		dataType: string
+		isHidden
+		lineageTag: 32277551-b325-4971-8589-52b9f0361699
+		summarizeBy: none
+		sourceColumn: store_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: string
+		isHidden
+		lineageTag: a31c3650-edb3-4ff1-824c-f4ed3020f9d6
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column channel_id
+		dataType: string
+		isHidden
+		lineageTag: c7b49d7e-4913-4c88-b92b-49692eabe9ac
+		summarizeBy: none
+		sourceColumn: channel_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column units_sold
+		dataType: int64
+		formatString: 0
+		lineageTag: eca5b48f-3ed9-42b6-978b-d6533c6822c2
+		summarizeBy: sum
+		sourceColumn: units_sold
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_price
+		dataType: double
+		isHidden
+		lineageTag: fbcf9ad0-fd97-473e-b48a-f72c60319d32
+		summarizeBy: none
+		sourceColumn: unit_price
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column gross_sales
+		dataType: double
+		isHidden
+		lineageTag: a1682203-2b8b-4c38-a012-70e79e43ea22
+		summarizeBy: none
+		sourceColumn: gross_sales
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column discount_amount
+		dataType: double
+		isHidden
+		lineageTag: da3e2f09-5890-4439-9ed4-29dc55a1ddcc
+		summarizeBy: none
+		sourceColumn: discount_amount
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column net_sales
+		dataType: double
+		isHidden
+		lineageTag: 1af51b0c-e4ea-4a18-a1be-386b21b04f71
+		summarizeBy: none
+		sourceColumn: net_sales
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cost_of_goods_sold
+		dataType: double
+		isHidden
+		lineageTag: dfc43876-6a7a-4c3d-b8ba-2ee8c5740902
+		summarizeBy: none
+		sourceColumn: cost_of_goods_sold
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Local currency. Multiply by exchange_rate_to_usd on each row before adding up.
+	column gross_profit
+		dataType: double
+		isHidden
+		lineageTag: 5300e486-264e-4e87-b2df-7ef59f801cfc
+		summarizeBy: none
+		sourceColumn: gross_profit
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Local currency of the store market.
+	column currency_code
+		dataType: string
+		isHidden
+		lineageTag: b263e8b9-1a59-4d83-a652-b77e562825b5
+		summarizeBy: none
+		sourceColumn: currency_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column exchange_rate_to_usd
+		dataType: double
+		isHidden
+		lineageTag: 45fb50e9-091d-411e-a729-65dece5faabb
+		summarizeBy: none
+		sourceColumn: exchange_rate_to_usd
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Net sales in US dollars. Use this instead of the hidden local-currency columns.
+	column net_sales_usd
+		dataType: double
+		lineageTag: 60aba122-f07d-4beb-9c98-d2e11f75d3a7
+		summarizeBy: sum
+		sourceColumn: net_sales_usd
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Promotion the sale belongs to. Blank when the sale was not promoted.
+	column promotion_id
+		dataType: string
+		isHidden
+		lineageTag: 01c34689-00c9-473a-bfd5-e62bbe5e542b
+		summarizeBy: none
+		sourceColumn: promotion_id
+
+	partition sales_transactions_view = m
+		mode: import
+		source =
+				let
+				    Source = LoadConformedCsv("sales_transactions")
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

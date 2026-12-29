@@ -1,0 +1,86 @@
+/// One row per store. Each store has one market and one channel.
+table Store
+	lineageTag: 541392b7-4c68-42a2-8a65-0af4477adef7
+
+	column store_id
+		dataType: string
+		isHidden
+		isKey
+		lineageTag: 272e95c6-1475-4363-8b5c-86e520f249b8
+		summarizeBy: none
+		sourceColumn: store_id
+
+	column store_name
+		dataType: string
+		lineageTag: edc13459-7c1e-46d3-8f4f-76fd27233513
+		isDefaultLabel
+		summarizeBy: none
+		sourceColumn: store_name
+
+	/// Use Market to filter by market.
+	column country_id
+		dataType: string
+		isHidden
+		lineageTag: 1c148c87-f3df-461c-b091-a71a2b0cc4eb
+		summarizeBy: none
+		sourceColumn: country_id
+
+	/// Use Channel to filter by channel.
+	column channel_id
+		dataType: string
+		isHidden
+		lineageTag: f85f4f25-9f18-4bd8-8f5f-c929ec3a9770
+		summarizeBy: none
+		sourceColumn: channel_id
+
+	/// Relative store size, average store = 100. Weight for weighted distribution.
+	column annual_category_sales_index
+		dataType: double
+		lineageTag: 4bbb65ce-a0f5-470f-b0e7-ba5210108661
+		summarizeBy: none
+		sourceColumn: annual_category_sales_index
+
+	/// Market name of the store. Used by the Country Channel Store hierarchy; use Market to filter.
+	column market_name
+		dataType: string
+		isHidden
+		lineageTag: c19ce458-cbf6-4d99-8bb3-f9946efdcca6
+		summarizeBy: none
+		sourceColumn: market_name
+
+	/// Channel name of the store. Used by the Country Channel Store hierarchy; use Channel to filter.
+	column channel_name
+		dataType: string
+		isHidden
+		lineageTag: 2c76b5f8-bbd5-4189-aa14-e93c0ca14288
+		summarizeBy: none
+		sourceColumn: channel_name
+
+	/// Country, then channel, then store. Works with sales, distribution, shelf audits, promotions and surveys. Competitor and launch data have no store.
+	hierarchy 'Country Channel Store'
+		lineageTag: 42ec9e14-6ae3-4f77-80a8-0e3e31aa4335
+
+		level Country
+			lineageTag: ba0f0c02-56f6-40c1-b895-3d8b8a917532
+			column: market_name
+
+		level Channel
+			lineageTag: 231b0f48-f524-46ce-94be-c9b064de3429
+			column: channel_name
+
+		level Store
+			lineageTag: 093424fc-fa38-42de-bdb9-6b1431cd0633
+			column: store_name
+
+	partition Store = m
+		mode: import
+		source =
+				let
+				    Source = LoadConformedCsv("store_reference"),
+				    WithMarket = Table.NestedJoin(Source, {"country_id"}, LoadConformedCsv("market_reference"), {"country_id"}, "MarketRow", JoinKind.LeftOuter),
+				    MarketName = Table.ExpandTableColumn(WithMarket, "MarketRow", {"market_name"}, {"market_name"}),
+				    WithChannel = Table.NestedJoin(MarketName, {"channel_id"}, LoadConformedCsv("channel_reference"), {"channel_id"}, "ChannelRow", JoinKind.LeftOuter),
+				    ChannelName = Table.ExpandTableColumn(WithChannel, "ChannelRow", {"channel_name"}, {"channel_name"})
+				in
+				    ChannelName
+

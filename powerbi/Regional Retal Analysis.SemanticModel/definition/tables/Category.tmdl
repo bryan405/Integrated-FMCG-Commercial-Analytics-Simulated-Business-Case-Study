@@ -1,0 +1,26 @@
+/// One row per product category.
+table Category
+	lineageTag: 93e04d3e-9871-4a4b-8f67-518d74e83066
+
+	column category_id
+		dataType: string
+		isHidden
+		isKey
+		lineageTag: 80853fc0-d28f-4e62-af4b-996198c4ebe2
+		summarizeBy: none
+		sourceColumn: category_id
+
+	column category_name
+		dataType: string
+		lineageTag: cca3292e-6195-4aaf-962f-c97e4e9e4ac5
+		summarizeBy: none
+		sourceColumn: category_name
+
+	partition Category = m
+		mode: import
+		source =
+				let
+				    Source = LoadConformedCsv("category_reference")
+				in
+				    Source
+

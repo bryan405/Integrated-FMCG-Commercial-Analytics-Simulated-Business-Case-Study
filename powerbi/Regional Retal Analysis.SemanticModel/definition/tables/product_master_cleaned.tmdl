@@ -1,0 +1,194 @@
+table product_master_cleaned
+	lineageTag: e4bae017-6938-4629-b5e7-4ba80f1077fc
+
+	column product_id
+		dataType: string
+		isHidden
+		lineageTag: 7937157b-447e-40cb-bab6-81ebef708046
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column sku_code
+		dataType: string
+		lineageTag: 60ca6a41-a1cb-4e00-a244-e671e79125d1
+		summarizeBy: none
+		sourceColumn: sku_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_name
+		dataType: string
+		lineageTag: 2d5e662a-d3b4-4f73-a3cd-002a91855480
+		isDefaultLabel
+		summarizeBy: none
+		sourceColumn: product_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column brand_id
+		dataType: string
+		isHidden
+		lineageTag: dc861437-ef43-4608-9437-1a8748463014
+		summarizeBy: none
+		sourceColumn: brand_id
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Used by the Category Brand Product hierarchy; use Brand to filter.
+	column brand_name
+		dataType: string
+		isHidden
+		lineageTag: 1dd2ec1e-b76a-482c-8883-8e2aeb192165
+		summarizeBy: none
+		sourceColumn: brand_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_id
+		dataType: string
+		isHidden
+		lineageTag: 5aa17bfd-0a2e-4ca0-9553-d157e5181862
+		summarizeBy: none
+		sourceColumn: category_id
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Used by the Category Brand Product hierarchy; use Category to filter.
+	column category_name
+		dataType: string
+		isHidden
+		lineageTag: d6c71484-66e1-4cdf-ae79-062e266b0499
+		summarizeBy: none
+		sourceColumn: category_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column subcategory
+		dataType: string
+		lineageTag: ca62f054-2d93-43f8-a579-372eeaa80b94
+		summarizeBy: none
+		sourceColumn: subcategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_segment
+		dataType: string
+		lineageTag: fea10f6f-fb9d-4341-b2fe-d43832a3106c
+		summarizeBy: none
+		sourceColumn: product_segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column package_size
+		dataType: double
+		lineageTag: 8974963a-a572-45a3-be84-741a56ffbc48
+		summarizeBy: none
+		sourceColumn: package_size
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column package_unit
+		dataType: string
+		lineageTag: e7180eac-0e01-4f7f-9eac-8f7a60250bba
+		summarizeBy: none
+		sourceColumn: package_unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column pack_type
+		dataType: string
+		lineageTag: c2c072ad-1dcb-4f79-a2a5-7e670cdf3d01
+		summarizeBy: none
+		sourceColumn: pack_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column standard_cost
+		dataType: double
+		lineageTag: baeba784-79b5-49bc-8276-6bcddc4c13f7
+		summarizeBy: none
+		sourceColumn: standard_cost
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column recommended_retail_price
+		dataType: double
+		lineageTag: e4c0c104-8e10-4983-a37a-edff7e5f14d2
+		summarizeBy: none
+		sourceColumn: recommended_retail_price
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column product_status
+		dataType: string
+		lineageTag: 86cabbe2-cc3a-47e0-a854-3168736051ec
+		summarizeBy: none
+		sourceColumn: product_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column launch_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ba277d96-ad1e-4dc1-9301-00977a77e13f
+		summarizeBy: none
+		sourceColumn: launch_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Country where the product is made. Do not use as a market.
+	column country_of_origin
+		dataType: string
+		lineageTag: dd6b8c39-2bdd-4027-b383-54e4dc20cae0
+		summarizeBy: none
+		sourceColumn: country_of_origin
+
+		annotation SummarizationSetBy = Automatic
+
+	column shelf_life_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 07e4ef0e-f1d7-4301-93bd-6fa68bd2af44
+		summarizeBy: none
+		sourceColumn: shelf_life_days
+
+		annotation SummarizationSetBy = User
+
+	/// Category, then brand, then product.
+	hierarchy 'Category Brand Product'
+		lineageTag: 109afe8d-5847-4418-a663-73d0f52cd6f7
+
+		level Category
+			lineageTag: d9cc7019-edc2-4073-bddb-fff875549b44
+			column: category_name
+
+		level Brand
+			lineageTag: b8a39783-6ded-4dcf-8568-de62ffe0c6ef
+			column: brand_name
+
+		level Product
+			lineageTag: a3eaf798-afe4-4c3b-aaac-9bf0079ae687
+			column: product_name
+
+	partition product_master_cleaned = m
+		mode: import
+		source =
+				let
+				    Source = LoadConformedCsv("product_master")
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

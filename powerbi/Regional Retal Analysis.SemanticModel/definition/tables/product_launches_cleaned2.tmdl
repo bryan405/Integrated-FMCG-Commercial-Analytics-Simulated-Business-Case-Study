@@ -1,0 +1,241 @@
+table product_launches_cleaned2
+	lineageTag: 1a4221a1-713a-4a7e-8810-351b7a52fa2a
+
+	column launch_id
+		dataType: string
+		lineageTag: 109ef18a-bf05-4b6f-bbb9-f4b5ba58570f
+		summarizeBy: none
+		sourceColumn: launch_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: string
+		isHidden
+		lineageTag: e4689013-e2d7-4ad2-9acb-cd5458dd9f73
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column country_id
+		dataType: string
+		isHidden
+		lineageTag: cbc56065-04fd-4878-961a-e7b80a1afe7c
+		summarizeBy: none
+		sourceColumn: country_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column launch_date
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: d6e2bdf7-5cdd-422b-8122-dfbc96090766
+		summarizeBy: none
+		sourceColumn: launch_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column launch_type
+		dataType: string
+		lineageTag: 6215ce9a-f1ba-4861-971a-d708a785af33
+		summarizeBy: none
+		sourceColumn: launch_type
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Use Category to filter by category.
+	column launch_category
+		dataType: string
+		isHidden
+		lineageTag: aa61d118-6706-45d3-868d-59b703b1ebe2
+		summarizeBy: none
+		sourceColumn: launch_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column launch_channel
+		dataType: string
+		lineageTag: 5fc25c04-ca4b-4543-a139-8c2f2ac2ebb8
+		summarizeBy: none
+		sourceColumn: launch_channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column planned_distribution
+		dataType: double
+		lineageTag: cd718797-0153-4242-98a1-b39afc31ebc5
+		summarizeBy: sum
+		sourceColumn: planned_distribution
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column actual_distribution
+		dataType: double
+		lineageTag: 90d9c512-a2ed-43b2-9d2f-bea33752834c
+		summarizeBy: sum
+		sourceColumn: actual_distribution
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column launch_budget
+		dataType: double
+		lineageTag: 8e2e0114-b6bd-4af3-b44e-b563d1dff186
+		summarizeBy: sum
+		sourceColumn: launch_budget
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// US dollar sales in the first 30 days. Zero for 53 of 168 launches, so read it with first_90_day_sales.
+	column first_30_day_sales
+		dataType: double
+		lineageTag: 22f5e089-d496-4cc6-b155-7c41ad3ac714
+		summarizeBy: sum
+		sourceColumn: first_30_day_sales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column first_90_day_sales
+		dataType: double
+		lineageTag: 3a376857-63f4-4f7b-b4b0-d63008861c65
+		summarizeBy: sum
+		sourceColumn: first_90_day_sales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column first_90_day_units
+		dataType: int64
+		formatString: 0
+		lineageTag: 5e6c5cb2-abeb-4875-9d9c-262517da913f
+		summarizeBy: sum
+		sourceColumn: first_90_day_units
+
+		annotation SummarizationSetBy = Automatic
+
+	/// UNRELIABLE. The target was partly calculated from actual sales. Do not report.
+	column launch_target_achievement
+		dataType: double
+		isHidden
+		lineageTag: 2395f868-c4f8-4968-8917-b73315735e55
+		summarizeBy: none
+		sourceColumn: launch_target_achievement
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column launch_status
+		dataType: string
+		lineageTag: 99fb88ea-6eeb-4fc9-bb1f-48830820a8b8
+		summarizeBy: none
+		sourceColumn: launch_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column days_since_launch
+		dataType: int64
+		formatString: 0
+		lineageTag: 0c461f26-af1d-4a79-9f58-a67cfaa17232
+		summarizeBy: none
+		sourceColumn: days_since_launch
+
+		annotation SummarizationSetBy = User
+
+	column distribution_achievement_percentage
+		dataType: double
+		lineageTag: 74d3dee3-8328-4811-a775-03c575eb1324
+		summarizeBy: none
+		sourceColumn: distribution_achievement_percentage
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column eligible_for_90_day_evaluation
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: ebd82bc7-b844-4d53-a161-0b6df55d126f
+		summarizeBy: none
+		sourceColumn: eligible_for_90_day_evaluation
+
+		annotation SummarizationSetBy = Automatic
+
+	column validated_90_day_sales
+		dataType: double
+		isHidden
+		lineageTag: 23e950c8-ffc4-4ac5-b33d-347807d2347e
+		summarizeBy: none
+		sourceColumn: validated_90_day_sales
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column planned_launch_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 11c94df8-261b-4bcf-9a46-c36e0e842898
+		summarizeBy: none
+		sourceColumn: planned_launch_date
+
+	column category_id
+		dataType: string
+		isHidden
+		lineageTag: 249e96b3-287f-439d-828d-f3593635b31d
+		summarizeBy: none
+		sourceColumn: category_id
+
+	/// UNRELIABLE. Partly calculated from actual sales. Do not report.
+	column first_90_day_sales_target
+		dataType: double
+		isHidden
+		lineageTag: 4b32b4dc-8d6f-4d18-ad57-fffe2b6f27ad
+		summarizeBy: sum
+		sourceColumn: first_90_day_sales_target
+
+	/// Days until 60% of planned stores listed the product. Blank when not reached.
+	column days_to_60pct_of_planned_distribution
+		dataType: int64
+		lineageTag: d7497b66-2493-4bcc-9850-b1b35fef18a4
+		summarizeBy: none
+		sourceColumn: days_to_60pct_of_planned_distribution
+
+	/// Launch category, then product code.
+	hierarchy 'Category Product'
+		isHidden
+		lineageTag: 977137e7-302b-446f-b667-2b5bdfba46e7
+
+		level Category
+			lineageTag: 372ada6c-0715-4239-bcbd-df0167930d46
+			column: launch_category
+
+		level Product
+			lineageTag: f1a64bbf-fdf7-4453-8f3c-d7a32cbcd5bc
+			column: product_id
+
+	partition product_launches_cleaned2 = m
+		mode: import
+		source =
+				let
+				    Source = LoadConformedCsv("product_launches")
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

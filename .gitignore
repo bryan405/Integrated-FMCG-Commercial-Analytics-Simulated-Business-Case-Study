@@ -1,0 +1,27 @@
+# Power BI: personal settings and cached data. Keep all other project files.
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+# Credentials
+.env
+.env.*
+*.key
+*.pem
+*credentials*.json
+*service-account*.json
+*service_account*.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Temporary and system files
+~$*
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+desktop.ini

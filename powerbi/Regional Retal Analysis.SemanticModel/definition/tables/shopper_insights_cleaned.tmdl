@@ -1,0 +1,194 @@
+table shopper_insights_cleaned
+	lineageTag: 506a4798-83fe-43ab-ae02-f657763a376b
+
+	column survey_response_id
+		dataType: string
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: 4dcd9c92-c1d3-460c-bee7-47f60d222a82
+		summarizeBy: none
+		sourceColumn: survey_response_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column survey_date
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: 59bd7bbd-3385-43f2-b8a4-a16973f61f3f
+		summarizeBy: none
+		sourceColumn: survey_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column country_id
+		dataType: string
+		isHidden
+		lineageTag: deaceccb-18cc-47cc-a17b-6de9d038ce68
+		summarizeBy: none
+		sourceColumn: country_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_id
+		dataType: string
+		isHidden
+		lineageTag: 014a70a4-0208-49c5-801f-667c91ca7583
+		summarizeBy: none
+		sourceColumn: store_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column channel_id
+		dataType: string
+		isHidden
+		lineageTag: 361ac249-ebda-430f-9b10-41470d5ad9cf
+		summarizeBy: none
+		sourceColumn: channel_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_id
+		dataType: string
+		isHidden
+		lineageTag: 614db45f-5593-4fe4-b124-42ad6dc29bed
+		summarizeBy: none
+		sourceColumn: category_id
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Brand the survey response is about. Active link to Brand.
+	column brand_id
+		dataType: string
+		isHidden
+		lineageTag: 6d563e82-206b-4e7d-8817-0e78ce60a17c
+		summarizeBy: none
+		sourceColumn: brand_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column age_group
+		dataType: string
+		lineageTag: fb778878-912f-4d05-b2eb-28b7c642b461
+		summarizeBy: none
+		sourceColumn: age_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column shopper_gender
+		dataType: string
+		lineageTag: 94fa7d17-ec6f-40d4-8cfc-2035e35a4210
+		summarizeBy: none
+		sourceColumn: shopper_gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column income_segment
+		dataType: string
+		lineageTag: bc1f2903-130d-4f1f-b56c-134e16d53764
+		summarizeBy: none
+		sourceColumn: income_segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column purchase_frequency
+		dataType: string
+		lineageTag: bd5be3e4-890c-441c-a395-60c47b7c1143
+		summarizeBy: none
+		sourceColumn: purchase_frequency
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Code of the brand the shopper prefers. Inactive link to Brand; a measure must activate it.
+	column preferred_brand
+		dataType: string
+		isHidden
+		lineageTag: 433126e8-27e1-44cf-a783-34575d28fd2f
+		summarizeBy: none
+		sourceColumn: preferred_brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column purchase_driver
+		dataType: string
+		lineageTag: b0a6fdd6-0c91-4112-b6fe-5aa20e6b87e0
+		summarizeBy: none
+		sourceColumn: purchase_driver
+
+		annotation SummarizationSetBy = Automatic
+
+	column price_sensitivity_score
+		dataType: double
+		lineageTag: 6131f7f0-9a53-4da9-ad18-e1f52844df5a
+		summarizeBy: none
+		sourceColumn: price_sensitivity_score
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column brand_satisfaction_score
+		dataType: double
+		lineageTag: d9c96c58-306d-4b8d-b74e-b3b6589dcb23
+		summarizeBy: none
+		sourceColumn: brand_satisfaction_score
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column purchase_intent_score
+		dataType: double
+		lineageTag: 9d3edfa6-03d0-4a04-9b73-ec3d932d242d
+		summarizeBy: none
+		sourceColumn: purchase_intent_score
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column competitor_switching
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: c9c31e33-211f-4fa5-9f8f-def06e1de4b1
+		summarizeBy: none
+		sourceColumn: competitor_switching
+
+		annotation SummarizationSetBy = Automatic
+
+	column promotion_influence
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 46f93210-83e4-4ec1-b7e6-e970fc52b0c0
+		summarizeBy: none
+		sourceColumn: promotion_influence
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Category, then the brand the shopper assessed.
+	hierarchy 'Category Brand'
+		isHidden
+		lineageTag: bb33f903-faf6-48ab-9cb1-1abb0edb76a9
+
+		level Category
+			lineageTag: 4e787a2b-d5cd-4c82-bdcb-3270c2ad944a
+			column: category_id
+
+		level Brand
+			lineageTag: edd31351-a233-4da7-97ca-b73d010e3a8d
+			column: brand_id
+
+	partition shopper_insights_cleaned = m
+		mode: import
+		source =
+				let
+				    Source = LoadConformedCsv("shopper_insights")
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

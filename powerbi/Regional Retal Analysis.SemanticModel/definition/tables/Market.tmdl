@@ -1,0 +1,44 @@
+/// One row per project market: Panama, Costa Rica, Guatemala, Honduras, El Salvador and Nicaragua.
+table Market
+	lineageTag: 74f1365a-bd95-434a-ba4a-472dc6da9e94
+
+	column 'Market Code'
+		dataType: string
+		isHidden
+		isKey
+		lineageTag: 086eb171-7ae5-4398-b649-5c9142248594
+		summarizeBy: none
+		sourceColumn: [Market Code]
+
+	/// Market name used in reports.
+	column Market
+		dataType: string
+		lineageTag: 84600b22-170c-4155-90f0-752a5a087d29
+		summarizeBy: none
+		sourceColumn: [Market]
+
+	/// TRUE for all six project markets.
+	column 'In Scope'
+		dataType: boolean
+		isHidden
+		lineageTag: a320e653-693c-4e8a-a40a-61bea565372a
+		summarizeBy: none
+		sourceColumn: [In Scope]
+
+	partition Market = calculated
+		mode: import
+		source =
+				DATATABLE (
+				    "Market Code", STRING,
+				    "Market", STRING,
+				    "In Scope", BOOLEAN,
+				    {
+				        { "PA", "Panama", TRUE },
+				        { "CRI", "Costa Rica", TRUE },
+				        { "GTM", "Guatemala", TRUE },
+				        { "HN", "Honduras", TRUE },
+				        { "SLV", "El Salvador", TRUE },
+				        { "NIC", "Nicaragua", TRUE }
+				    }
+				)
+

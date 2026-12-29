@@ -1,0 +1,121 @@
+store_id,store_name,country_id,channel_id,annual_category_sales_index
+STR-PA-001,Panama E-commerce 01,PA,CHN-ECOM,106.1
+STR-PA-002,Panama Hypermarket 02,PA,CHN-HYPER,191.1
+STR-PA-003,Panama Hypermarket 03,PA,CHN-HYPER,272.8
+STR-PA-004,Panama Pharmacy 04,PA,CHN-PHARM,44.2
+STR-PA-005,Panama Traditional trade 05,PA,CHN-TRAD,56.7
+STR-PA-006,Panama Supermarket 06,PA,CHN-SUPER,85.2
+STR-PA-007,Panama Traditional trade 07,PA,CHN-TRAD,32.3
+STR-PA-008,Panama Supermarket 08,PA,CHN-SUPER,142.4
+STR-PA-009,Panama Convenience 09,PA,CHN-CONV,59.0
+STR-PA-010,Panama Traditional trade 10,PA,CHN-TRAD,39.0
+STR-PA-011,Panama Supermarket 11,PA,CHN-SUPER,207.2
+STR-PA-012,Panama Supermarket 12,PA,CHN-SUPER,226.7
+STR-PA-013,Panama Convenience 13,PA,CHN-CONV,74.4
+STR-PA-014,Panama Traditional trade 14,PA,CHN-TRAD,34.8
+STR-PA-015,Panama Convenience 15,PA,CHN-CONV,26.4
+STR-PA-016,Panama Supermarket 16,PA,CHN-SUPER,151.0
+STR-PA-017,Panama Traditional trade 17,PA,CHN-TRAD,49.1
+STR-PA-018,Panama Convenience 18,PA,CHN-CONV,78.0
+STR-PA-019,Panama Convenience 19,PA,CHN-CONV,103.6
+STR-PA-020,Panama Traditional trade 20,PA,CHN-TRAD,28.4
+STR-PA-021,Panama Traditional trade 21,PA,CHN-TRAD,25.5
+STR-PA-022,Panama Supermarket 22,PA,CHN-SUPER,132.9
+STR-CRI-001,Costa Rica E-commerce 01,CRI,CHN-ECOM,67.7
+STR-CRI-002,Costa Rica Hypermarket 02,CRI,CHN-HYPER,242.3
+STR-CRI-003,Costa Rica Hypermarket 03,CRI,CHN-HYPER,195.0
+STR-CRI-004,Costa Rica Pharmacy 04,CRI,CHN-PHARM,36.1
+STR-CRI-005,Costa Rica Supermarket 05,CRI,CHN-SUPER,169.2
+STR-CRI-006,Costa Rica Supermarket 06,CRI,CHN-SUPER,85.1
+STR-CRI-007,Costa Rica Supermarket 07,CRI,CHN-SUPER,227.8
+STR-CRI-008,Costa Rica Traditional trade 08,CRI,CHN-TRAD,53.4
+STR-CRI-009,Costa Rica Convenience 09,CRI,CHN-CONV,44.3
+STR-CRI-010,Costa Rica Convenience 10,CRI,CHN-CONV,53.1
+STR-CRI-011,Costa Rica Supermarket 11,CRI,CHN-SUPER,87.0
+STR-CRI-012,Costa Rica Supermarket 12,CRI,CHN-SUPER,101.2
+STR-CRI-013,Costa Rica Traditional trade 13,CRI,CHN-TRAD,45.7
+STR-CRI-014,Costa Rica Convenience 14,CRI,CHN-CONV,44.0
+STR-CRI-015,Costa Rica Convenience 15,CRI,CHN-CONV,57.9
+STR-CRI-016,Costa Rica Supermarket 16,CRI,CHN-SUPER,126.8
+STR-CRI-017,Costa Rica Supermarket 17,CRI,CHN-SUPER,182.2
+STR-CRI-018,Costa Rica Convenience 18,CRI,CHN-CONV,48.7
+STR-CRI-019,Costa Rica Traditional trade 19,CRI,CHN-TRAD,46.9
+STR-CRI-020,Costa Rica Convenience 20,CRI,CHN-CONV,39.4
+STR-CRI-021,Costa Rica Convenience 21,CRI,CHN-CONV,46.6
+STR-CRI-022,Costa Rica Convenience 22,CRI,CHN-CONV,48.6
+STR-GTM-001,Guatemala E-commerce 01,GTM,CHN-ECOM,106.1
+STR-GTM-002,Guatemala Hypermarket 02,GTM,CHN-HYPER,128.9
+STR-GTM-003,Guatemala Hypermarket 03,GTM,CHN-HYPER,251.1
+STR-GTM-004,Guatemala Pharmacy 04,GTM,CHN-PHARM,30.0
+STR-GTM-005,Guatemala Supermarket 05,GTM,CHN-SUPER,172.3
+STR-GTM-006,Guatemala Supermarket 06,GTM,CHN-SUPER,94.0
+STR-GTM-007,Guatemala Supermarket 07,GTM,CHN-SUPER,114.2
+STR-GTM-008,Guatemala Supermarket 08,GTM,CHN-SUPER,126.0
+STR-GTM-009,Guatemala Convenience 09,GTM,CHN-CONV,83.6
+STR-GTM-010,Guatemala Convenience 10,GTM,CHN-CONV,55.2
+STR-GTM-011,Guatemala Convenience 11,GTM,CHN-CONV,66.1
+STR-GTM-012,Guatemala Supermarket 12,GTM,CHN-SUPER,126.9
+STR-GTM-013,Guatemala Convenience 13,GTM,CHN-CONV,38.1
+STR-GTM-014,Guatemala Convenience 14,GTM,CHN-CONV,99.1
+STR-GTM-015,Guatemala Traditional trade 15,GTM,CHN-TRAD,37.2
+STR-GTM-016,Guatemala Convenience 16,GTM,CHN-CONV,54.5
+STR-GTM-017,Guatemala Convenience 17,GTM,CHN-CONV,47.4
+STR-GTM-018,Guatemala Supermarket 18,GTM,CHN-SUPER,69.0
+STR-GTM-019,Guatemala Traditional trade 19,GTM,CHN-TRAD,28.1
+STR-GTM-020,Guatemala Supermarket 20,GTM,CHN-SUPER,138.1
+STR-GTM-021,Guatemala Convenience 21,GTM,CHN-CONV,69.0
+STR-GTM-022,Guatemala Supermarket 22,GTM,CHN-SUPER,116.1
+STR-GTM-023,Guatemala Supermarket 23,GTM,CHN-SUPER,115.8
+STR-GTM-024,Guatemala Convenience 24,GTM,CHN-CONV,70.3
+STR-GTM-025,Guatemala Traditional trade 25,GTM,CHN-TRAD,37.3
+STR-GTM-026,Guatemala Traditional trade 26,GTM,CHN-TRAD,33.2
+STR-GTM-027,Guatemala Traditional trade 27,GTM,CHN-TRAD,28.1
+STR-GTM-028,Guatemala Traditional trade 28,GTM,CHN-TRAD,39.7
+STR-HN-001,Honduras E-commerce 01,HN,CHN-ECOM,138.4
+STR-HN-002,Honduras Hypermarket 02,HN,CHN-HYPER,202.5
+STR-HN-003,Honduras Hypermarket 03,HN,CHN-HYPER,345.4
+STR-HN-004,Honduras Pharmacy 04,HN,CHN-PHARM,31.6
+STR-HN-005,Honduras Supermarket 05,HN,CHN-SUPER,111.9
+STR-HN-006,Honduras Convenience 06,HN,CHN-CONV,42.6
+STR-HN-007,Honduras Supermarket 07,HN,CHN-SUPER,134.1
+STR-HN-008,Honduras Traditional trade 08,HN,CHN-TRAD,56.2
+STR-HN-009,Honduras Supermarket 09,HN,CHN-SUPER,218.0
+STR-HN-010,Honduras Supermarket 10,HN,CHN-SUPER,117.0
+STR-HN-011,Honduras Traditional trade 11,HN,CHN-TRAD,75.7
+STR-HN-012,Honduras Supermarket 12,HN,CHN-SUPER,152.4
+STR-HN-013,Honduras Convenience 13,HN,CHN-CONV,34.8
+STR-HN-014,Honduras Traditional trade 14,HN,CHN-TRAD,38.1
+STR-HN-015,Honduras Convenience 15,HN,CHN-CONV,43.5
+STR-HN-016,Honduras Traditional trade 16,HN,CHN-TRAD,24.0
+STR-HN-017,Honduras Supermarket 17,HN,CHN-SUPER,277.2
+STR-HN-018,Honduras Convenience 18,HN,CHN-CONV,44.8
+STR-SLV-001,El Salvador E-commerce 01,SLV,CHN-ECOM,87.0
+STR-SLV-002,El Salvador Hypermarket 02,SLV,CHN-HYPER,353.1
+STR-SLV-003,El Salvador Hypermarket 03,SLV,CHN-HYPER,214.6
+STR-SLV-004,El Salvador Pharmacy 04,SLV,CHN-PHARM,63.7
+STR-SLV-005,El Salvador Supermarket 05,SLV,CHN-SUPER,136.5
+STR-SLV-006,El Salvador Traditional trade 06,SLV,CHN-TRAD,48.4
+STR-SLV-007,El Salvador Supermarket 07,SLV,CHN-SUPER,190.6
+STR-SLV-008,El Salvador Supermarket 08,SLV,CHN-SUPER,164.4
+STR-SLV-009,El Salvador Convenience 09,SLV,CHN-CONV,46.5
+STR-SLV-010,El Salvador Supermarket 10,SLV,CHN-SUPER,92.2
+STR-SLV-011,El Salvador Traditional trade 11,SLV,CHN-TRAD,70.9
+STR-SLV-012,El Salvador Supermarket 12,SLV,CHN-SUPER,122.1
+STR-SLV-013,El Salvador Traditional trade 13,SLV,CHN-TRAD,28.6
+STR-SLV-014,El Salvador Supermarket 14,SLV,CHN-SUPER,146.4
+STR-SLV-015,El Salvador Traditional trade 15,SLV,CHN-TRAD,46.6
+STR-SLV-016,El Salvador Supermarket 16,SLV,CHN-SUPER,138.0
+STR-NIC-001,Nicaragua E-commerce 01,NIC,CHN-ECOM,163.2
+STR-NIC-002,Nicaragua Hypermarket 02,NIC,CHN-HYPER,116.3
+STR-NIC-003,Nicaragua Hypermarket 03,NIC,CHN-HYPER,145.6
+STR-NIC-004,Nicaragua Pharmacy 04,NIC,CHN-PHARM,56.2
+STR-NIC-005,Nicaragua Convenience 05,NIC,CHN-CONV,70.2
+STR-NIC-006,Nicaragua Convenience 06,NIC,CHN-CONV,73.3
+STR-NIC-007,Nicaragua Convenience 07,NIC,CHN-CONV,46.3
+STR-NIC-008,Nicaragua Supermarket 08,NIC,CHN-SUPER,127.0
+STR-NIC-009,Nicaragua Supermarket 09,NIC,CHN-SUPER,91.3
+STR-NIC-010,Nicaragua Convenience 10,NIC,CHN-CONV,43.8
+STR-NIC-011,Nicaragua Supermarket 11,NIC,CHN-SUPER,85.1
+STR-NIC-012,Nicaragua Supermarket 12,NIC,CHN-SUPER,115.0
+STR-NIC-013,Nicaragua Supermarket 13,NIC,CHN-SUPER,120.4
+STR-NIC-014,Nicaragua Supermarket 14,NIC,CHN-SUPER,117.8

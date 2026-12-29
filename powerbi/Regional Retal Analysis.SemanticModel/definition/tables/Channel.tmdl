@@ -1,0 +1,26 @@
+/// One row per sales channel.
+table Channel
+	lineageTag: d10c4fd8-b14b-4695-8759-67760034b623
+
+	column channel_id
+		dataType: string
+		isHidden
+		isKey
+		lineageTag: 1ff1a8ed-a50e-4cc4-97a8-a39a19f20ad9
+		summarizeBy: none
+		sourceColumn: channel_id
+
+	column channel_name
+		dataType: string
+		lineageTag: 0d39f5c6-bc23-40db-8ebf-5cad5c5442cf
+		summarizeBy: none
+		sourceColumn: channel_name
+
+	partition Channel = m
+		mode: import
+		source =
+				let
+				    Source = LoadConformedCsv("channel_reference")
+				in
+				    Source
+
