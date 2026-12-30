@@ -12,7 +12,7 @@ SQL, Python and Power BI analysis of sales, distribution, competitors, shoppers,
 
 A fast-moving consumer goods (FMCG) company sells 120 products through 120 stores in Panama, Costa Rica, Guatemala, Honduras, El Salvador and Nicaragua. This project brings seven areas of its commercial data together and answers one question: **is growth healthy, and what should managers do next?**
 
-| Year 3 (December 2025 to November 2026) | Result | Change from Year 2 |
+| 3 Years (December 2025 to November 2026) | Result | Change from Year 2 |
 |---|---:|---:|
 | Net sales | $1,668,498 | +22.2% |
 | Gross profit | $459,504 | +20.3% |
