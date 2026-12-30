@@ -93,8 +93,7 @@ All pages: [images](images). The report runs in Power BI Desktop and is **not pu
 
 To repeat the analysis:
 
-`
-```
+
 
 ## 10. Project Limitations
 
@@ -104,16 +103,11 @@ To repeat the analysis:
 - The BigQuery scripts were tested locally, not in BigQuery.
 - Stored launch sales targets are unreliable, so they are not reported.
 
-Full list: [methodology and limitations](docs/methodology-and-limitations.md)
+**Full list:** Methodology and limitations
 
 ## 11. My Role and Learning
 
-As a Data Analyst
-- **What I investigated:** whether growth in six markets was profitable and could last.
-- **Main problem:** the cleaned tables looked ready.
-- **Main decision:** rebuild the data ETL and join tables.
-- **What I learned:** a tidy table can still be wrong, a total can hide one product, and an estimate needs its limits beside it.
-- **With real data, I would be able to test promotions against comparison stores, set launch targets before launch, and check results with sales teams.
+As a Data Analyst:
 
 - **What I investigated:** Whether growth in six markets was profitable and could last.
 - **Main problem:** The cleaned tables looked ready.
@@ -123,14 +117,13 @@ As a Data Analyst
 
 ## 12. Repository Structure
 
-```text
+text
 data/      13 synthetic CSV files and check results
 docs/      Business, technical and validation documents
 images/    Pictures of the nine report pages
 powerbi/   Power BI project and test results
 python/    Data generator, checks and SQL runner
 sql/       Data cleaning (first version) and business analysis
-```
 
 What changed and why: [change log](docs/change-log.md)
 
