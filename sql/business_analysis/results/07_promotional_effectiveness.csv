@@ -1,0 +1,6 @@
+discount_band,promotions,promoted_sales_usd,promotion_cost_usd,net_profit_usd,lost_money_pct,net_profit_baseline_10_higher,net_profit_baseline_30_higher
+Under 10%,192,108502.0,2924.0,8504.0,6.3,6934.0,3794.0
+10% to under 15%,267,253395.0,5939.0,16792.0,15.0,13303.0,6324.0
+15% to under 20%,178,164339.0,4005.0,5952.0,37.1,3879.0,-269.0
+20% or more,138,107158.0,2705.0,-4883.0,80.4,-6352.0,-9290.0
+All promotions,775,633393.0,15573.0,26366.0,29.5,17763.0,559.0

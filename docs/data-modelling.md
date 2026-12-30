@@ -1,6 +1,6 @@
 # Data modelling
 
-> **Simulated FMCG business case.** All data is synthetic. Not an official Nestlé project; not affiliated with or endorsed by Nestlé.
+> Simulated case with synthetic data and fictional brands. Not affiliated with or endorsed by Nestlé. [Full notice](../README.md)
 
 The finished Power BI model has 15 tables, 95 measures and 40 relationships. It loads the rebuilt CSV files, not BigQuery.
 

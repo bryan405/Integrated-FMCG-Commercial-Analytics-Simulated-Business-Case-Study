@@ -1,0 +1,4 @@
+# Versions used to create and check the published files
+numpy==2.3.1
+pandas==2.3.0
+duckdb==2.0.1

@@ -1,6 +1,6 @@
 # KPI dictionary
 
-> **Simulated FMCG business case.** All data is synthetic. Not an official Nestlé project; not affiliated with or endorsed by Nestlé.
+> Simulated case with synthetic data and fictional brands. Not affiliated with or endorsed by Nestlé. [Full notice](../README.md)
 
 The 17 KPIs in the business problem statement, and how each works in the finished Power BI model. Formulas for all 95 measures are in the [DAX documentation](dax-documentation.md).
 
@@ -15,7 +15,7 @@ The 17 KPIs in the business problem statement, and how each works in the finishe
 | Weighted distribution | Share of eligible outlet sales from carrying outlets | Stored percentage, same rule | Distribution | Show whether a product is in the stores that matter |
 | Out-of-stock rate | Out-of-stock ÷ eligible observations | `[Out-of-Stock Observations]` ÷ `[Eligible Observations]` | Distribution | Find lost availability |
 | Market share | Brand sales ÷ relevant market sales | `[Own Brand Sales]` ÷ `[Total Market Sales]` | Competitors | Compare with competitors |
-| Brand satisfaction | Average satisfaction score | Average score, 1 to 5 | Shoppers | Give early warning of switching |
+| Brand satisfaction | Average satisfaction score | Average score, 1 to 5 | Shoppers | Compare how shoppers rate brands |
 | Price sensitivity | Average price sensitivity score | Average score, 1 to 5 | Shoppers | Guide price and promotion choices |
 | Planogram compliance | Compliant ÷ audited observations | **Different:** average layout score, 0 to 100, for own products on the shelf | Shelf audits | Judge shelf quality |
 | Shelf share | Brand facings ÷ category facings | **Different:** average of the stored shelf share in each audit | Shelf audits | Judge visibility |

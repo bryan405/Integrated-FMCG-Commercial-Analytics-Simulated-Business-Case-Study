@@ -1,12 +1,12 @@
 # Data dictionary
 
-> **Simulated FMCG business case.** All data is synthetic. Not an official Nestlé project; not affiliated with or endorsed by Nestlé.
+> Simulated case with synthetic data and fictional brands. Not affiliated with or endorsed by Nestlé. [Full notice](../README.md)
 
-The 13 files loaded by the finished Power BI report. Names, types, rows and blanks were read from the files. For the original eight files, see the [data quality assessment](data-quality-assessment.md).
+The 13 files loaded by the finished Power BI report. Names, types, rows and blanks were read from the files. For the original eight files, see [data quality and validation](data-quality-and-validation.md).
 
 **Reference rule:** every activity file uses the same product, store, country, channel, category and brand codes.
 
-[Sales transactions](#sales-transactions) · [Distribution performance](#distribution-performance) · [Market and competitor intelligence](#market-and-competitor-intelligence) · [Shopper insights](#shopper-insights) · [Shelf audit and retail execution](#shelf-audit-and-retail-execution) · [Promotional performance](#promotional-performance) · [Product launch performance](#product-launch-performance) · [Product master](#product-master) · [Store list](#store-list) · [Brand list](#brand-list) · [Category list](#category-list) · [Channel list](#channel-list) · [Market list](#market-list)
+[Sales transactions](#sales-transactions) · [Distribution performance](#distribution-performance) · [Market and competitor intelligence](#market-and-competitor-intelligence) · [Shopper insights](#shopper-insights) · [Shelf audit and retail execution](#shelf-audit-and-retail-execution) · [Promotional performance](#promotional-performance) · [Product launch performance](#product-launch-performance) · [Product master](#product-master) · [Store list](#store-list) · [Brand list](#brand-list) · [Category list](#category-list) · [Channel list](#channel-list) · [Market list](#market-list) · [Tables created inside Power BI](#tables-created-inside-power-bi)
 
 ## Sales transactions
 
@@ -66,7 +66,7 @@ File: `market_competitor_conformed.csv` · Power BI table: `market_competitor_cl
 | `category_id` | Text | 0 | Category code |
 | `brand_id` | Text | 0 | Brand code |
 | `brand_name` | Text | 0 | Brand name |
-| `brand_type` | Text | 0 | Own brand (stored as `Nestlé`) or `Competitor` |
+| `brand_type` | Text | 0 | `Own brand` or `Competitor` |
 | `estimated_sales_value` | Number | 0 | Estimated brand sales, US dollars |
 | `estimated_sales_volume` | Number | 0 | Estimated units |
 | `market_share_value` | Number | 0 | Share of value in the same market, channel, category and month |
@@ -115,7 +115,7 @@ File: `shelf_audits_conformed.csv` · Power BI table: `shelf_audits_cleaned` · 
 | `product_id` | Text | 1,772 | Product code. Blank for competitor audits |
 | `brand_id` | Text | 0 | Brand code |
 | `brand_name` | Text | 0 | Brand name |
-| `brand_type` | Text | 0 | Own brand (stored as `Nestlé`) or `Competitor` |
+| `brand_type` | Text | 0 | `Own brand` or `Competitor` |
 | `category_id` | Text | 0 | Category code |
 | `shelf_position` | Text | 0 | Position on the shelf |
 | `shelf_level` | Text | 0 | Height on the shelf |
@@ -196,7 +196,7 @@ File: `product_master_conformed.csv` · Power BI table: `product_master_cleaned`
 
 | Field | Type | Blanks | Meaning |
 |---|---|---:|---|
-| `product_id` | Text | 0 | Product code. Links to the product list |
+| `product_id` | Text | 0 | Product code. Unique |
 | `sku_code` | Text | 0 | Stock keeping unit code |
 | `product_name` | Text | 0 | Product name |
 | `brand_id` | Text | 0 | Brand code |
@@ -221,7 +221,7 @@ File: `store_reference_conformed.csv` · Power BI table: `Store` · Rows: 120 ·
 
 | Field | Type | Blanks | Meaning |
 |---|---|---:|---|
-| `store_id` | Text | 0 | Store code. Links to the store list |
+| `store_id` | Text | 0 | Store code. Unique |
 | `store_name` | Text | 0 | Store name |
 | `country_id` | Text | 0 | Country code: PA, CRI, GTM, HN, SLV or NIC |
 | `channel_id` | Text | 0 | Sales channel code |
@@ -236,7 +236,7 @@ File: `brand_reference_conformed.csv` · Power BI table: `Brand` · Rows: 42 · 
 | `brand_id` | Text | 0 | Brand code |
 | `brand_name` | Text | 0 | Brand name |
 | `category_id` | Text | 0 | Category code |
-| `brand_type` | Text | 0 | Own brand (stored as `Nestlé`) or `Competitor` |
+| `brand_type` | Text | 0 | `Own brand` or `Competitor` |
 
 ## Category list
 
@@ -258,10 +258,20 @@ File: `channel_reference_conformed.csv` · Power BI table: `Channel` · Rows: 6 
 
 ## Market list
 
-File: `market_reference_conformed.csv` · Power BI table: `Store (country names)` · Rows: 6 · One row is: one country
+File: `market_reference_conformed.csv` · Power BI: merged into the `Store` table · Rows: 6 · One row is: one country
 
 | Field | Type | Blanks | Meaning |
 |---|---|---:|---|
 | `country_id` | Text | 0 | Country code: PA, CRI, GTM, HN, SLV or NIC |
 | `market_name` | Text | 0 | Country name |
 | `currency_code` | Text | 0 | Local currency |
+
+## Tables created inside Power BI
+
+These tables have no file.
+
+| Table | Content |
+|---|---|
+| `Market` | The six countries, with code and name. Created in DAX and used for all country filters |
+| `Date` | One row per day from 2023 to 2026, with the December-to-November reporting year |
+| `KPI Measures` | Holds the 95 measures. No data |

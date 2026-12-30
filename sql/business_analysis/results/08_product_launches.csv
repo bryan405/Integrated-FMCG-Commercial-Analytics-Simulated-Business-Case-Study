@@ -1,0 +1,8 @@
+country,launches_measured,planned_stores,actual_stores,reach_pct,year_3_sales_increase_usd,from_new_products_usd,from_new_country_usd
+Honduras,33,398,295,74.1,81952.0,2436.0,27903.0
+Nicaragua,35,344,271,78.8,14474.0,1653.0,11274.0
+El Salvador,33,379,319,84.2,86117.0,67996.0,35502.0
+Panama,35,521,465,89.3,54612.0,7274.0,53270.0
+Guatemala,29,532,482,90.6,48307.0,13740.0,37757.0
+Costa Rica,23,339,326,96.2,17845.0,5223.0,12597.0
+All countries,188,2513,2158,85.9,303306.0,98322.0,178303.0

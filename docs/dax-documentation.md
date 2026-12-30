@@ -1,6 +1,6 @@
 # DAX documentation
 
-> **Simulated FMCG business case.** All data is synthetic. Not an official Nestlé project; not affiliated with or endorsed by Nestlé.
+> Simulated case with synthetic data and fictional brands. Not affiliated with or endorsed by Nestlé. [Full notice](../README.md)
 
 All 95 measures in the finished model, taken from the project files. They sit in one table, `KPI Measures`. Six are hidden: helpers and two unreliable launch target measures. For business definitions, start with the [KPI dictionary](kpi-dictionary.md).
 
@@ -642,7 +642,7 @@ Estimated market sales of own brands. Note: Estimated panel data for supermarket
 
 ```dax
 Own Brand Sales =
-CALCULATE ( [Panel Sales], KEEPFILTERS ( 'Brand'[brand_type] = "Nestlé" ) )
+CALCULATE ( [Panel Sales], KEEPFILTERS ( 'Brand'[brand_type] = "Own brand" ) )
 ```
 
 ### Competitor Sales
@@ -678,7 +678,7 @@ Own average price compared with competitors in the same category. 100 means equa
 
 ```dax
 Relative Price Index =
-VAR _ownPrice = DIVIDE ( [Own Brand Sales], CALCULATE ( [Panel Units], KEEPFILTERS ( 'Brand'[brand_type] = "Nestlé" ) ) )
+VAR _ownPrice = DIVIDE ( [Own Brand Sales], CALCULATE ( [Panel Units], KEEPFILTERS ( 'Brand'[brand_type] = "Own brand" ) ) )
 VAR _competitorPrice =
     CALCULATE (
         DIVIDE ( [Panel Sales], [Panel Units] ),
@@ -843,7 +843,7 @@ Number of audits of own products. Note: Own products only. One audit covers one 
 
 ```dax
 Shelf Audits =
-CALCULATE ( COUNTROWS ( 'shelf_audits_cleaned' ), KEEPFILTERS ( 'shelf_audits_cleaned'[brand_type] = "Nestlé" ) )
+CALCULATE ( COUNTROWS ( 'shelf_audits_cleaned' ), KEEPFILTERS ( 'shelf_audits_cleaned'[brand_type] = "Own brand" ) )
 ```
 
 ### Average Planogram Score
@@ -854,7 +854,7 @@ Average layout score from 0 to 100, for own products on the shelf. Note: Not a c
 Average Planogram Score =
 CALCULATE (
     AVERAGE ( 'shelf_audits_cleaned'[planogram_compliance] ),
-    KEEPFILTERS ( 'shelf_audits_cleaned'[brand_type] = "Nestlé" ),
+    KEEPFILTERS ( 'shelf_audits_cleaned'[brand_type] = "Own brand" ),
     KEEPFILTERS ( 'shelf_audits_cleaned'[product_on_shelf] = TRUE () )
 )
 ```
@@ -866,7 +866,7 @@ Average share of category facings held by the audited own product. Note: Brands 
 ```dax
 Shelf Share % =
 DIVIDE (
-    CALCULATE ( AVERAGE ( 'shelf_audits_cleaned'[shelf_share_percentage] ), KEEPFILTERS ( 'shelf_audits_cleaned'[brand_type] = "Nestlé" ) ),
+    CALCULATE ( AVERAGE ( 'shelf_audits_cleaned'[shelf_share_percentage] ), KEEPFILTERS ( 'shelf_audits_cleaned'[brand_type] = "Own brand" ) ),
     100
 )
 ```
@@ -877,7 +877,7 @@ Average number of visible units on the shelf front for an audited own product. N
 
 ```dax
 Average Facings =
-CALCULATE ( AVERAGE ( 'shelf_audits_cleaned'[facings] ), KEEPFILTERS ( 'shelf_audits_cleaned'[brand_type] = "Nestlé" ) )
+CALCULATE ( AVERAGE ( 'shelf_audits_cleaned'[facings] ), KEEPFILTERS ( 'shelf_audits_cleaned'[brand_type] = "Own brand" ) )
 ```
 
 ### Competitor Shelf Share %

@@ -1,0 +1,8 @@
+country,net_sales_usd,sales_growth_pct,gross_profit_usd,profit_growth_pct,margin_pct,margin_change_pts
+Guatemala,472796.0,11.4,122142.0,9.1,25.8,-0.5
+Panama,405374.0,15.6,116108.0,7.4,28.6,-2.2
+El Salvador,273847.0,45.9,77887.0,60.5,28.4,2.6
+Costa Rica,259502.0,7.4,80115.0,8.4,30.9,0.3
+Honduras,179867.0,83.7,46654.0,92.1,25.9,1.1
+Nicaragua,77111.0,23.1,16598.0,9.2,21.5,-2.7
+All countries,1668498.0,22.2,459504.0,20.3,27.5,-0.4

@@ -1,0 +1,95 @@
+﻿measure,comparisons,with a value,mismatches,largest difference,result
+Gross Sales,190,155,0,1.3969838619232178e-09,PASS
+Total Discounts,190,155,0,8.731149137020111e-11,PASS
+Net Sales,190,155,0,4.656612873077393e-10,PASS
+Total Units,190,155,0,0.0,PASS
+Average Selling Price,190,155,0,1.4210854715202004e-14,PASS
+Sales Discount %,190,155,0,6.938893903907228e-17,PASS
+Sales Contribution %,190,155,0,2.220446049250313e-16,PASS
+Gross Profit,190,155,0,1.6298145055770874e-09,PASS
+Cost of Goods Sold,190,155,0,3.259629011154175e-09,PASS
+Gross Profit Margin %,190,155,0,3.885780586188048e-16,PASS
+Gross Profit Contribution %,190,155,0,9.992007221626409e-16,PASS
+First Sales Date,190,190,0,0.0,PASS
+Last Sales Date,190,190,0,0.0,PASS
+Previous Month Sales,190,7,0,4.547473508864641e-13,PASS
+Current Comparable Sales,190,122,0,2.3283064365386963e-10,PASS
+Previous Year Comparable Sales,190,119,0,2.3283064365386963e-10,PASS
+Year-to-Date Sales,190,158,0,1.1641532182693481e-10,PASS
+Rolling 3-Month Sales,190,148,0,5.820766091346741e-11,PASS
+Rolling 12-Month Sales,190,146,0,1.1641532182693481e-10,PASS
+Previous Period Sales,190,87,0,5.820766091346741e-11,PASS
+Month-over-Month Growth %,190,7,0,5.551115123125783e-17,PASS
+Year-over-Year Growth %,190,119,0,8.881784197001252e-16,PASS
+Previous Period Growth %,190,87,0,2.6645352591003757e-15,PASS
+Numeric Distribution %,190,7,0,0.0,PASS
+Weighted Distribution %,190,7,0,0.0,PASS
+Eligible Outlets,190,158,0,0.0,PASS
+Listed Outlets,190,154,0,0.0,PASS
+Eligible Observations,190,158,0,0.0,PASS
+Listed Observations,190,154,0,0.0,PASS
+Listing Rate %,190,158,0,0.0,PASS
+Distribution Gap,190,155,0,0.0,PASS
+Distribution Gap %,190,155,0,0.0,PASS
+Out-of-Stock Observations,190,129,0,0.0,PASS
+Available Observations,190,153,0,0.0,PASS
+Out-of-Stock Rate %,190,129,0,0.0,PASS
+Out-of-Stock Rate (Listed Only) %,190,154,0,0.0,PASS
+Product Availability Rate %,190,153,0,0.0,PASS
+Panel Sales,190,107,0,0.000244140625,PASS
+Panel Units,190,107,0,5.340576171875e-05,PASS
+Total Market Sales,190,116,0,0.000244140625,PASS
+Own Brand Sales,190,102,0,0.000118255615234375,PASS
+Competitor Sales,190,84,0,0.0001220703125,PASS
+Market Share %,190,102,0,1.8318679906315083e-15,PASS
+Brand Share %,190,107,0,8.326672684688674e-17,PASS
+Relative Price Index,190,24,0,3.268496584496461e-13,PASS
+Competitor Distribution %,190,84,0,3.3306690738754696e-16,PASS
+Promotional Intensity %,190,107,0,6.661338147750939e-16,PASS
+Total Survey Responses,190,125,0,0.0,PASS
+Average Brand Satisfaction,190,125,0,0.0,PASS
+Average Price Sensitivity,190,125,0,0.0,PASS
+Average Purchase Intent,190,125,0,0.0,PASS
+Brand Preference %,190,124,0,0.0,PASS
+Switching Rate %,190,121,0,0.0,PASS
+Promotion Response %,190,125,0,0.0,PASS
+Shelf Audits,190,147,0,0.0,PASS
+Average Planogram Score,190,147,0,1.4210854715202004e-14,PASS
+Shelf Share %,190,147,0,5.551115123125783e-17,PASS
+Average Facings,190,147,0,0.0,PASS
+Competitor Shelf Share %,190,102,0,8.326672684688674e-17,PASS
+Competitor Average Facings,190,102,0,0.0,PASS
+Price Tag Compliance %,190,146,0,0.0,PASS
+Display Presence %,190,137,0,0.0,PASS
+Retail Availability %,190,147,0,0.0,PASS
+Baseline Units,190,145,0,0.0,PASS
+Promotional Units,190,145,0,0.0,PASS
+Incremental Units,190,145,0,0.0,PASS
+Promotional Sales,190,145,0,2.3283064365386963e-10,PASS
+Baseline Sales,190,145,0,2.6193447411060333e-10,PASS
+Incremental Sales,190,145,0,2.3283064365386963e-10,PASS
+Incremental Gross Profit,190,145,0,7.275957614183426e-12,PASS
+Promotional Cost,190,145,0,1.8189894035458565e-12,PASS
+Promotional ROI %,190,145,0,1.7763568394002505e-15,PASS
+Discount Rate %,190,145,0,9.71445146547012e-16,PASS
+Launches,190,87,0,0.0,PASS
+Launches Evaluated at 90 Days,190,83,0,0.0,PASS
+Planned Distribution,190,87,0,0.0,PASS
+Actual Distribution,190,84,0,0.0,PASS
+Distribution Achievement %,190,84,0,0.0,PASS
+30-Day Sales,190,86,0,7.275957614183426e-12,PASS
+90-Day Sales,190,83,0,5.820766091346741e-11,PASS
+Average 90-Day Sales per Launch,190,83,0,2.7284841053187847e-12,PASS
+Launch Performance Status,190,15,0,0.0,PASS
+Launch Target (Unreliable),190,87,0,2.9103830456733704e-11,PASS
+Launch Target Achievement % (Unreliable),190,83,0,8.881784197001252e-16,PASS
+Gross Profit YoY Growth %,190,119,0,1.0547118733938987e-15,PASS
+Gross Margin Change (pts),190,119,0,2.7755575615628914e-14,PASS
+Units YoY Growth %,190,119,0,0.0,PASS
+Average Selling Price YoY %,190,119,0,4.440892098500626e-16,PASS
+Listing Rate Change (pts),190,121,0,0.0,PASS
+Out-of-Stock Rate (Listed Only) Change (pts),190,120,0,0.0,PASS
+Brand Share Change (pts),190,89,0,3.3306690738754696e-14,PASS
+Market Share Change (pts),190,84,0,1.4432899320127035e-13,PASS
+"Listing Rate, Active Products %",190,153,0,0.0,PASS
+Net Promotional Profit,190,145,0,7.275957614183426e-12,PASS

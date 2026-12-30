@@ -89,3 +89,7 @@ Conflicts,"distribution: listed only if eligible, available only if listed",PASS
 Conflicts,"distribution: out-of-stock days blank when unlisted, never above days in month",PASS,0,
 Conflicts,shopper: switching only when preferred brand differs,PASS,0,
 Nulls,no unexpected nulls outside launches,PASS,0,"{'actual_distribution': 22, 'first_30_day_sales': 42, 'first_90_day_sales': 59, 'first_90_day_units': 59, 'launch_target_achievement': 59, 'distribution_achievement_percentage': 22, 'validated_90_day_sales': 59, 'days_to_60pct_of_planned_distribution': 15}"
+Names,brand: only 'Own brand' and 'Competitor' labels,PASS,0,
+Names,brand: product master brands match own brands in the brand list,PASS,0,
+Names,product: name starts with its brand,PASS,0,
+Names,product: name ends with its pack type,PASS,0,

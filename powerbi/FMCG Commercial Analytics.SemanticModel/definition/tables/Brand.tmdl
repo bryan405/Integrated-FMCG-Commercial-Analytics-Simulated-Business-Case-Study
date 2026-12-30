@@ -1,0 +1,36 @@
+/// One row per brand: 21 own brands and 21 competitor brands. Use it to filter sales, distribution, promotions, launches, competitor data and surveys by the same brand.
+table Brand
+	lineageTag: 150b1fb5-6664-495c-bd19-9d816d073b42
+
+	/// Brand code. Key used in relationships.
+	column brand_id
+		dataType: string
+		isHidden
+		isKey
+		lineageTag: 2636bfc2-7558-4006-a8bd-2741d82933dc
+		summarizeBy: none
+		sourceColumn: brand_id
+
+	/// Brand name, for example Morvanta.
+	column brand_name
+		dataType: string
+		lineageTag: b641d205-393d-4605-a7a2-0e6f68d5a8fb
+		summarizeBy: none
+		sourceColumn: brand_name
+
+	/// Own brand, or Competitor.
+	column brand_type
+		dataType: string
+		lineageTag: 1198e302-8570-42ba-8eb6-186a9a987391
+		summarizeBy: none
+		sourceColumn: brand_type
+
+	partition Brand = m
+		mode: import
+		source =
+				let
+				    Source = LoadConformedCsv("brand_reference"),
+				    Kept = Table.SelectColumns(Source, {"brand_id", "brand_name", "brand_type"})
+				in
+				    Kept
+

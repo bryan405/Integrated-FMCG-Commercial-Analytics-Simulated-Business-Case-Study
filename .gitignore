@@ -25,3 +25,7 @@ venv/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Output of the example commands
+data_generated/
+sql_results/

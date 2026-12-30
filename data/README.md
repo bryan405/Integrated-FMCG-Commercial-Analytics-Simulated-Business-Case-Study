@@ -1,6 +1,6 @@
 # Data guide
 
-> **Independent simulated case study.** All data is synthetic. This is not an official Nestlé project, and it is not affiliated with or endorsed by Nestlé. No figure describes a real company, brand, store or market. Brand names appear only as labels in the synthetic data.
+> Simulated case with synthetic data and fictional brands. Not affiliated with or endorsed by Nestlé. [Full notice](../README.md)
 
 | File (`_conformed.csv`) | Content | Rows | One row is |
 |---|---|---|---|
@@ -20,9 +20,10 @@
 
 Other files:
 
-- `generate_conformed_data.py` creates the 13 files with a fixed random seed.
-- `validate_conformed_data.py` runs 90 checks; `validation_results.csv` holds the results.
+- `validation_results.csv` holds the results of the 94 data checks.
 - `power_bi_filter_test_results.csv` holds the filter tests made in Power BI.
+
+The scripts that create and check these files are in the [`python`](../python) folder. Own brands are fictional. Competitors are named by category and letter, such as *Beverages Competitor A*.
 
 ## How the files connect
 
@@ -56,5 +57,5 @@ Other files:
 - Promotions make up 37% of sales value, more than in a normal business.
 - Launch periods are over-represented, so that 90-day results can be measured.
 - Exchange rates are illustrations.
-- Competitor values are a separate estimate for supermarkets and hypermarkets. They do not add up to sales.
+- Competitor values are a separate simulated panel with an arbitrary scale. Use them for share, price and trend, never as market size.
 - 37 launches came before the sales data, and 22 were less than 90 days old. The other 151 have a 90-day result.
