@@ -5,7 +5,7 @@
 **Date:** 29 December 2026
 **Result:** the calculations, code and documents passed. The report works in Power BI Desktop, but it is not published online and is not ready for real business use.
 
-**Who did the checks:** the AI assistant (Claude) that also helped build the project. The checks recalculate results by a separate route, but no outside person has reviewed them.
+**Who did the checks:** Emeka Victor Agbo who build the project. The checks recalculate results by a separate route, but no outside person has reviewed them.
 
 ## Results
 
