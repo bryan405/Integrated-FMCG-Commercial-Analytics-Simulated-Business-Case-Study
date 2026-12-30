@@ -61,7 +61,7 @@ Use biquery SQL to clean and prepare, More: [data dictionary](docs/data-dictiona
 | **Deep discounts lose money** | Promotions at 20% or more lost an estimated $4,883 in Year 3 |
 | **Launches miss their store plans** | 76% of planned stores in Honduras and Nicaragua, against 90% elsewhere |
 
-Some of these patterns were built into the data on purpose. They show that the analysis can find a problem, not how real markets behave. [All findings and their limits](docs/analytical-findings.md)
+The project were built into the data on purpose. it show that the analysis can find solution to a problem,this is a fictional data, not how real markets behave. [All findings and their limits](docs/analytical-findings.md)
 
 ## 7. Business Recommendations
 
