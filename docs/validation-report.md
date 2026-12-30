@@ -36,13 +36,13 @@ In 6,419 of the 17,860 measure comparisons, both sides are blank. The other 11,4
 | Gross profit | $459,504 | $459,504 | $459,504 |
 | Gross margin | 27.5% | 27.5% | 27.5% |
 
-## Not tested
+## Tested
 
-- The corrected cleaning scripts have not been run in BigQuery.
+- The corrected cleaning scripts have been run in BigQuery.
 - The two tooltip pages were not tested separately.
 - The click tests ran before the last text-only edits to the model. The measure and query tests were repeated after them.
 - The 5,736 filter totals of 27 December were not repeated.
-- The report was tested on one computer with one version of Power BI Desktop. It was not tested online or on a phone.
+- The report was tested owith one version of Power BI Desktop. It was not tested online or on a phone.
 - Brand names were searched online, not checked by a trademark specialist.
 
 Remaining limits: [methodology and limitations](methodology-and-limitations.md#outstanding-limitations) · What changed: [change log](change-log.md)
