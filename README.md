@@ -48,7 +48,7 @@ The report uses 13 synthetic files with about 48,700 rows, covering December 202
 - **Data checks:** 94 of 94 passed.
 - **Power BI measures:** 95. The 94 with calculated values were recalculated in Python under 190 filter combinations, with no differences.
 
-The cleaning SQL prepared the first version only. The report reads the rebuilt files. More: [data dictionary](docs/data-dictionary.md), [data quality and validation](docs/data-quality-and-validation.md), [methodology](docs/methodology-and-limitations.md).
+Use biquery SQL to clean and prepare, More: [data dictionary](docs/data-dictionary.md), [data quality and validation](docs/data-quality-and-validation.md), [methodology](docs/methodology-and-limitations.md).
 
 ## 6. Key Findings
 
