@@ -108,13 +108,12 @@ Full list: [methodology and limitations](docs/methodology-and-limitations.md)
 
 ## 11. My Role and Learning
 
-I acted as Commercial Data Analyst: I set the requirements, chose between options, and reviewed and approved each stage. **An AI assistant (Claude) wrote most of the code and drafted most of the text under my direction, and ran the tests.**
-
--  **What I investigated:** whether growth in six markets was profitable and could last.
--  **Main problem:** the cleaned tables looked ready, but none of the 10,000 sales rows matched the product list.
--  **Main decision:** rebuild the data instead of joining codes that only looked alike.
--  **What I learned:** a tidy table can still be wrong, a total can hide one product, and an estimate needs its limits beside it.
--  **With real data, I would** test promotions against comparison stores, set launch targets before launch, and check results with sales teams.
+As a Data Analyst
+- **What I investigated:** whether growth in six markets was profitable and could last.
+- **Main problem:** the cleaned tables looked ready.
+- **Main decision:** rebuild the data ETL and join tables.
+- **What I learned:** a tidy table can still be wrong, a total can hide one product, and an estimate needs its limits beside it.
+- **With real data, I would be able to test promotions against comparison stores, set launch targets before launch, and check results with sales teams.
 
 ## 12. Repository Structure
 
