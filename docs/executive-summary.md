@@ -2,7 +2,7 @@
 
 > Simulated case with synthetic data and fictional brands. Not affiliated with or endorsed by Nestlé. [Full notice](../README.md)
 
-For managers who have two minutes. Results are for Year 3, December 2025 to November 2026, unless stated.
+For managers who have two minutes. Results are for 3 Years, December 2025 to November 2026.
 
 ## The answer
 
@@ -31,5 +31,5 @@ Estimated value and suggested owners: [business recommendations](business-recomm
 ## How sure are we?
 
 - **Measured in the data:** sales, margin, stock-outs and launch reach.
-- **Estimated:** promotion profit and the value of each action. If normal sales are 30% higher than modelled, Year 3 promotion profit falls from $26,366 to $559.
+- **Estimated:** promotion profit and the value of each action. If normal sales are 30% higher than modelled, 3rd Year promotion profit falls from $26,366 to $559.
 - **Not real:** the data is synthetic. Some patterns, such as more stock-outs in Honduras and Nicaragua, were built in. [Full list](methodology-and-limitations.md#patterns-built-into-the-data)
