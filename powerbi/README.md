@@ -42,4 +42,4 @@ There are also two detail pages and two tooltip pages.
 - **Details:** right-click a product or store, then choose **Drill through**.
 - In Power BI Desktop, hold **Ctrl** when you click a page button.
 
-The report is not published online. See the [limits](../docs/methodology-and-limitations.md#outstanding-limitations).
+ See the [limits](../docs/methodology-and-limitations.md#outstanding-limitations).
