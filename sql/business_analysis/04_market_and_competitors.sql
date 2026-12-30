@@ -26,4 +26,4 @@ FROM yearly AS y3
 JOIN yearly AS y2 ON y2.category_id = y3.category_id AND y2.reporting_year = 2
 JOIN categories AS c ON c.category_id = y3.category_id
 WHERE y3.reporting_year = 3
-ORDER BY share_change_pts DESC;
+ORDER BY share_change_pts DESC, year_3_share_pct;
