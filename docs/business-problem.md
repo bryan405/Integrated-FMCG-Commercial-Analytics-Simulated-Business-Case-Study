@@ -45,7 +45,7 @@ Management also expects three overall answers: what is happening, what drives it
 |---|---|
 | Data quality assessment and documented checks | Complete |
 | Integrated commercial analytical model | Complete |
-| Seven dashboards: sales, distribution, market, shoppers, retail execution, promotions, launches | Built; not published online. See [limits](methodology-and-limitations.md#outstanding-limitations) |
+| Seven dashboards: sales, distribution, market, shoppers, retail execution, promotions, launches | Built;  See [limits](methodology-and-limitations.md#outstanding-limitations) |
 | Executive report with findings, risks, opportunities and actions | Complete |
 
 ## Expected business value
