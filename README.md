@@ -115,6 +115,12 @@ As a Data Analyst
 - **What I learned:** a tidy table can still be wrong, a total can hide one product, and an estimate needs its limits beside it.
 - **With real data, I would be able to test promotions against comparison stores, set launch targets before launch, and check results with sales teams.
 
+- **What I investigated:** Whether growth in six markets was profitable and could last.
+- **Main problem:** The cleaned tables looked ready.
+- **Main decision:** Rebuild the data ETL and join tables.
+- **What I learned:** A tidy table can still be wrong, a total can hide one product, and an estimate needs its limits beside it.
+- **With real data:** I would be able to test promotions against comparison stores, set launch targets before launch, and check results with sales teams.
+
 ## 12. Repository Structure
 
 ```text
