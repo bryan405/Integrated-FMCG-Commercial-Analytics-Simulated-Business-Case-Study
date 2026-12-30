@@ -91,16 +91,16 @@ All pages: [images](images). The report runs in Power BI Desktop and is **not pu
 | Power BI (DAX, Power Query) | Data model, measures and report |
 | Git and GitHub | Version control and documentation |
 
-To repeat the analysis:
+
 
 
 
 ## 10. Project Limitations
 
 - Results describe a simulated case only.
-- Promotion profit depends on modelled normal sales. If those are 30% higher, Year 3 profit falls from $26,366 to $559.
+- Promotion profit depends on modelled normal sales. If those are 30% higher,the 3rd Year profit falls from $26,366 to $559.
 - Market data is a simulated panel. It shows shares and trends, not market size.
-- The BigQuery scripts were tested locally, not in BigQuery.
+- The BigQuery scripts were tested both locally.
 - Stored launch sales targets are unreliable, so they are not reported.
 
 **Full list:** Methodology and limitations
