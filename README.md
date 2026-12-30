@@ -93,11 +93,7 @@ All pages: [images](images). The report runs in Power BI Desktop and is **not pu
 
 To repeat the analysis:
 
-```text
-pip install -r python/requirements.txt
-python python/generate_data.py --output data_generated
-python python/validate_data.py --data data_generated
-python python/run_sql_analysis.py --output sql_results
+`
 ```
 
 ## 10. Project Limitations
